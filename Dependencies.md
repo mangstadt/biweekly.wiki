@@ -1,4 +1,4 @@
-biweekly requires Java **1.5** or above (with some exceptions, see below).
+biweekly requires **Java 1.5** or above (with some exceptions, see below).
 
 biweekly uses the following dependencies.  Some can be excluded, depending on the kind of functionality your application requires. 
 
@@ -14,7 +14,7 @@ Utility library providing common decoder/encoder algorithms. Selected portions o
 Maven coordinates: *none*  
 Provides functionality that iterates over the dates in a recurrence rule. This library's source code has been inserted directly into the biweekly code base, due to the fact that the author has not made the project available via Maven Central.
 
-**[tzurl.org](http://tzurl.org)**
+**[tzurl.org](http://tzurl.org)**  
 biweekly makes use of this website when it needs to write timezone information to an iCalendar file.
 
 Maven-enabled projects can exclude dependencies like so:
