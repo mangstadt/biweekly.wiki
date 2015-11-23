@@ -4,7 +4,7 @@ biweekly uses the following dependencies.  Some can be excluded, depending on th
 
 **[Jackson](http://jackson.codehaus.org)** *optional*  
 Maven coordinates: `com.fasterxml.jackson.core:jackson-core:2.6.1`  
-JSON library used for parsing and writing jCards (JSON-encoded vCards). **Requires Java 1.6**.
+JSON library used for parsing and writing jCals (JSON-encoded iCalendar files). **Requires Java 1.6**.
 
 **[Apache Commons Codec](http://commons.apache.org/codec/)** *embedded*  
 Maven coordinates: `commons-codec:commons-codec:1.6`  
