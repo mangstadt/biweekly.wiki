@@ -8,11 +8,16 @@ The [`ICalReader`][1] class handles the parsing of plain-text iCalendar data.  T
 
 [`ICalReader`][1] automatically detects the version of the iCalendar data that's being read, and adjusts its parsing algorithm accordingly.  It also automatically takes timezone data into account by parsing date/time values according to their assigned VTIMEZONE definition.  See the [[Timezones]] page for more information on working with timezones.
 
-The [`readNext()`][2] method parses and returns the next [`ICalendar`][9] object in the data stream.  The method returns null when the end of stream has been reached.
+**Important methods**
 
+**[`readNext()`][2]**  
+Parses and returns the next [`ICalendar`][9] object in the data stream.  The method returns null when the end of stream has been reached.
+
+**[`getWarnings()`][3]**  
 [`ICalReader`][1] does its best to skip over invalid or unparseable data and log it as a warning (as opposed to throwing an exception and aborting the entire parsing process).  The [`getWarnings()`][3] method returns any problems the parser encountered while parsing the ICalendar object that was last returned by [`readNext()`][2].  Examples of things that could cause warnings are: invalid syntax, malformed date values, or unparseable property values.  
 
-As with all I/O operations, it's important to call the [close()][4] method when you are done with the [ICalReader][1] object in order to properly close the input stream.
+**[`close()`][4]**  
+As with all I/O operations, it's important to call the [`close()`][4] method when you are done with the [ICalReader][1] object in order to properly close the input stream.
 
 The example below outputs the start times and summaries of each event in an iCalendar data stream.
 
@@ -57,10 +62,14 @@ try {
 
 The [`ICalWriter`][5] class handles the creation of plain-text iCalendar data.  Its constructor takes an [`ICalVersion`][6] object, which specifies the iCalendar version that the data will be written in.
 
-The [`write()`][7] method writes the contents of an [`ICalendar`][9] object to the data stream.
-
 By default, [`ICalWriter`][5] automatically formats all date/time values in UTC time, but this can be changed.  See the [[Timezones]] page for more information on working with timezones.
 
+**Important methods**
+
+** [`write()`][7]**  
+Writes the contents of an [`ICalendar`][9] object to the data stream.
+
+**[`close()`][8]**  
 As with all I/O operations, it's important to call the [`close()`][8] method when you are done with the [`ICalWriter`][5] object in order to properly close the output stream.
 
 The example below writes a list of [`ICalendar`][9] objects to a file using the latest iCalendar version.
