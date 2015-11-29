@@ -3,7 +3,7 @@
 [Creating an iCalendar file](#creating-an-icalendar-file)  
 [Creating an all-day event](#creating-an-all-day-event)  
 [Cancelling an event](#cancelling-an-event)  
-[Formatting dates under a Timezone](formatting-dates-under-a-timezone)  
+[Formatting dates under a Timezone](#formatting-dates-under-a-timezone)  
 [Using Outlook-friendly Timezone definitions](#using-outlook-friendly-timezone-definitions)
 
 # Parsing an iCalendar file
