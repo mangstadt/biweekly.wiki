@@ -66,7 +66,7 @@ By default, [`ICalWriter`][5] automatically formats all date/time values in UTC 
 
 **Important methods**
 
-** [`write()`][7]**  
+**[`write()`][7]**  
 Writes the contents of an [`ICalendar`][9] object to the data stream.
 
 **[`close()`][8]**  
