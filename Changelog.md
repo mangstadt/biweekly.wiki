@@ -1,6 +1,7 @@
 **0.4.5-SNAPSHOT**
 
 * Fixed a bug where timezones were not being applied to period values when parsing an iCalendar file.
+* Made the plain-text writer more tolerant when it comes to writing properties whose names contain illegal characters according to the specs.  Before, it would throw an exception, which terminated the writing process.  Now, it only throws an exception if the property name contains a character that breaks the iCalendar syntax.
 
 **0.4.4** - _November 15, 2015_
 

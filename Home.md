@@ -2,15 +2,16 @@ Welcome to the biweekly wiki.  This is where all of biweekly's documentation goe
 
 **Table of Contents**
 
-*[[Getting started|Quick Start]]*  
+*[[Getting started]]*  
 *[[Examples]]*  
+*[[FAQ]]*  
 *[Javadocs](http://mangstadt.github.io/biweekly/javadocs/latest/index.html)*  
 *[[Downloads]]*
 
 **1 [[An Overview of the iCalendar data format|iCalendar Overview]]**
 
 **2 Reading and Writing iCalendar data with biweekly**  
-2.1 [[Plain-text (traditional)|Plain Text]]  
+2.1 [[Plain-text (traditional)|Plain text]]  
 2.2 [[XML-encoded (xCal)|xCal]]  
 2.3 [[JSON-encoded (jCal)|jCal]]
 
@@ -28,6 +29,7 @@ Welcome to the biweekly wiki.  This is where all of biweekly's documentation goe
 6.2 [[Supported Specifications]]  
 6.3 [[Changelog]]
 
-**Appendix**  
-A.1 [[iCalendar Component Reference|Component Reference]]  
-A.2 [[iCalendar Property Reference|Property Reference]]
+**7 Reference**  
+7.1 [[iCalendar Component Reference|Component Reference]]  
+7.2 [[iCalendar Property Reference|Property Reference]]  
+7.3 [Javadocs](http://mangstadt.github.io/biweekly/javadocs/latest/index.html)
