@@ -115,7 +115,7 @@ for (ICalendar ical : icals){
 
 The [`XCalWriter`][5] class handles the creation of XML-encoded iCalendar data.
 
-By default, [`ICalWriter`][5] automatically formats all date/time values in UTC time, but this can be changed.  See the [[Timezones]] page for more information on working with timezones.
+By default, [`XCalWriter`][5] automatically formats all date/time values in UTC time, but this can be changed.  See the [[Timezones]] page for more information on working with timezones.
 
 **Important methods**
 
