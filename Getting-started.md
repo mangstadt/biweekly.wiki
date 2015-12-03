@@ -79,7 +79,7 @@ VEvent event = new VEvent();
   event.setDateEnd(df.parse("2013-07-15 11:00"));
 ical.addEvent(event);
 
-ValidationWarnings warnings = ical.validate();
+ValidationWarnings warnings = ical.validate(ICalVersion.V2_0);
 System.out.println(warnings.toString());
 
 //produces this warning:
