@@ -13,7 +13,6 @@ VEvent event = new VEvent();
   event.setRecurrenceRule(recur);
 ical.addEvent(event);
 
-StringWriter sw = new StringWriter();
 ICalWriter writer = new ICalWriter(System.out, ICalVersion.V1_0);
 writer.write(ical);
 ```
