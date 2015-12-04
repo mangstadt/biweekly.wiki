@@ -13,7 +13,7 @@
 2.2 [[XML-encoded (xCal)|xCal]]  
 2.3 [[JSON-encoded (jCal)|jCal]]
 
-**3 [[vCalendar support]|vCalendar]**
+**3 [[vCalendar support|vCalendar]]**
 
 **4 [[Working with Timezones|Timezones]]**
 
