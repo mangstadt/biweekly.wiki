@@ -15,7 +15,7 @@ Welcome to the biweekly wiki.  This is where all of biweekly's documentation goe
 2.2 [[XML-encoded (xCal)|xCal]]  
 2.3 [[JSON-encoded (jCal)|jCal]]
 
-**3 [[vCalendar support]]**
+**3 [[vCalendar support|vCalendar]]**
 
 **4 [[Working with Timezones|Timezones]]**
 
