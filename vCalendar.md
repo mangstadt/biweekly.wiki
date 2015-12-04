@@ -9,11 +9,15 @@ In order to write vCalendar data with biweekly, simply populate your [`ICalendar
 ```java
 ICalendar ical = new ICalendar();
 VEvent event = new VEvent();
+  Date start = new SimpleDateFormat("MM/dd/yyyy HH:mm").parse("7/1/2015 8:00");
+  event.setDateStart(start);
+
   Recurrence recur = new Recurrence.Builder(Frequency.WEEKLY).interval(2).build();
   event.setRecurrenceRule(recur);
 ical.addEvent(event);
 
 ICalWriter writer = new ICalWriter(System.out, ICalVersion.V1_0);
+writer.getTimezoneInfo().setDefaultTimeZone(TimeZone.getTimeZone("America/New_York"));
 writer.write(ical);
 ```
 
@@ -24,9 +28,12 @@ BEGIN:VCALENDAR
 VERSION:1.0
 PRODID:-//Michael Angstadt//biweekly 0.4.4//EN
 BEGIN:VEVENT
-UID:dd0305b8-6a40-4659-8cbd-23b52eaf6a92
+UID:0def9b9a-23cf-4a4c-a043-15c6fa19b443
+DTSTART:20150701T080000
 RRULE:W2 #0
 END:VEVENT
+TZ:-0500
+DAYLIGHT:TRUE;-0400;20150308T020000;20151101T020000;EST;EDT
 END:VCALENDAR
 ```
 
