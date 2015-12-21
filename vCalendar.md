@@ -76,7 +76,7 @@ _vCalendar:_ Represented with the `AALARM`, `DALARM`, `MALARM`, and `PALARM` pro
 _iCalendar:_ Represented with the `VALARM` component.
 
 **8. Timezones**  
-_vCalendar:_ Represented with the `DAYLIGHT` property.  
+_vCalendar:_ Represented with the `DAYLIGHT` and `TZ` properties.  
 _iCalendar:_ Represented with the `VTIMEZONE` component.
 
 **9. `RRULE` property value**  
