@@ -1,9 +1,20 @@
-**0.4.5-SNAPSHOT**
+# 0.4.5-SNAPSHOT
 
-* Fixed a bug where timezones were not being applied to period values when parsing an iCalendar file.
-* Made the plain-text writer more tolerant when it comes to writing properties whose names contain illegal characters according to the specs.  Before, it would throw an exception, which terminated the writing process.  Now, it only throws an exception if the property name contains a character that breaks the iCalendar syntax.
+* Added `equals()` and `hashCode()` methods to all component, property, and parameter classes.  This allows you to check two `ICalendar` objects for value equality.
+* Added the ability to make **deep copies** of component and property objects.  For example, to make a copy of an `ICalendar` object, simply invoke its copy constructor.
+* Added useful `toString()` methods to all component and property classes.
+* Relaxed the logic that checks property names for validity before writing them to an output stream.  Before, it would throw an exception if a property name contained any characters not allowed by the specifications.  Now, it only throws an exception if the property name contains a character that breaks the syntax (such as newline sequences and colon characters). Spec-compliant character checks have been moved to the validation framework (see [ICalendar#validate()](http://mangstadt.github.io/biweekly/javadocs/latest/biweekly/ICalendar.html#validate(biweekly.ICalVersion))). 
+* Parameter values are no longer quietly modified to remove or replace invalid characters. All characters are now allowed, except for the ones that break the syntax (in which case, an exception is thrown). Spec-compliant character checks have been moved to the validation framework (see [ICalendar#validate()](http://mangstadt.github.io/biweekly/javadocs/latest/biweekly/ICalendar.html#validate(biweekly.ICalVersion))).
+* Fixed a bug that prevented period date/time values from being parsed according to their assigned timezones.
+* Fixed a bug that prevented ATTENDEE and ORGANIZER properties from being parsed correctly if the value's URI scheme ("mailto") was in upper case.
+* Fixed a bug that allowed UTF-16 surrogate pairs to be split up across folded lines.
+* Improved performance by removing some regular expressions.
+* Renamed `XCalDocument.add(ICalendar)` to `addICalendar(ICalendar)`.
+* Improved the return values of some of the `ICalComponent` class's getter/setter methods.  For example, `removeProperty()` now returns `true` if the property was found.
+* Moved exception messages into a [resource bundle](https://github.com/mangstadt/biweekly/blob/master/src/main/resources/biweekly/messages.properties). 
 
-**0.4.4** - _November 15, 2015_
+# 0.4.4
+_November 15, 2015_
 
 * Fixed an issue where biweekly would consume multiple whitespace characters when reading a folded line under certain circumstances. This was in conflict with the specifications, which state that folded lines must begin with only one whitespace character (see [Ticket 12](https://github.com/mangstadt/biweekly/issues/12/)).
 * Fixed problem with outputting dates without time components (see [Ticket 13](https://github.com/mangstadt/biweekly/issues/13/)).
@@ -11,7 +22,8 @@
 * Added the ability to specify your own, custom JAXP output properties when writing xCals.
 * Made the parsing of folded, quoted-printable properties more robust by refactoring the way biweekly parses input.
 
-**0.4.3** - _September 13, 2015_
+# 0.4.3
+_September 13, 2015_
 
 * Fixed a bug where the UNTIL component of the RRULE property wasn't being written correctly under certain circumstances (see [Ticket 10](https://github.com/mangstadt/biweekly/issues/10/))
 * Fixed an issue where TZID parameters were not matching the VTIMEZONE component's TZID property for certain timezones (see [Ticket 11](https://github.com/mangstadt/biweekly/issues/11/)).
@@ -19,16 +31,19 @@
 * Updated jackson dependency from 2.5.2 to 2.6.1.
 * Javadoc improvements
 
-**0.4.2** - _May 5, 2015_
+# 0.4.2
+_May 5, 2015_
 
 * Fixed a bug where RECURRENCE-ID properties with timezones were not being parsed properly (see: https://sourceforge.net/p/biweekly/discussion/help-and-support/thread/3ab80a3f/).
 * Updated jackson dependency (for jCard parsing) to latest version.
 
-**0.4.1** - _January 15, 2015_
+# 0.4.1
+_January 15, 2015_
 
 * Fixed a bug with the `RecurrenceProperty.getDateIterator()` method that caused dates to be returned in the wrong timezone.
 
-**0.4.0** - _November 29, 2014_
+# 0.4.0
+_November 29, 2014_
 
 * Added **much improved time zone support**.
     * Date-time values are now parsed **according to the VTIMEZONE components** in the iCalendar object. Before, the VTIMEZONE components were ignored and the date-time value would be parsed according to the TZID parameter value (it was assumed that the TZID would be an Olsen timezone ID).
@@ -42,7 +57,8 @@
 * Added a `getDateIterator()` method to the `RecurrenceRule` and `ExceptionRule` property classes.  This allows you to iterate over all of the dates as defined by the recurrence rule.
 * Added optional dependency definitions to the OSGi bundle settings.
 
-**0.3.3** - _May 31, 2014_
+# 0.3.3
+_May 31, 2014_
 
 * Added a streaming API for xCals (`XCalReader`, `XCalWriter`).
 * Fixed a bug where `<unknown>` property values in xCal documents weren't being parsed correctly.
@@ -52,14 +68,16 @@
 * Improved unit test coverage.
 * Upgraded jackson dependency from version 2.1.3 to 2.3.3.
 
-**0.3.2** - _January 22, 2014_
+# 0.3.2
+_January 22, 2014_
 
 * Added OSGi support.
 * Added validation and parser warnings to a resource bundle for internationalization.
 * Fixed a bug that prevented large plain-text iCalendar streams from being read (see: [discussion](https://sourceforge.net/p/biweekly/discussion/help-and-support/thread/a3253904/), credit: Jordy)
 * When writing plain-text and JSON-encoded iCalendar objects with the `Biweekly` class, the stream is now flushed after every iCalendar object is written (see [Ticket 4](https://sourceforge.net/p/biweekly/tickets/4/), credit: Romain Gonord).
 
-**0.3.1** - _September 21, 2013_
+# 0.3.1
+_September 21, 2013_
 
 **Major changes**
 
@@ -95,7 +113,8 @@ Other changes:
     * `JCalValue.getStructured` --> `asStructured`
 * Added syntax highlighting to the code samples in the Javadocs. :)
 
-**0.3.0** - _August 4 2013_
+# 0.3.0
+_August 4 2013_
 
 * Added jCal support (JSON-encoded iCalendar objects).
 * Removed the "commons-codec" dependency.
@@ -115,11 +134,13 @@ Other changes:
 * Added the ability to get/set the raw components of a date-time value for certain properties (see [Ticket 3](https://sourceforge.net/p/biweekly/tickets/3/)).  This is useful for getting/setting the value of the `DTSTART` properties that are located within `VTIMEZONE` components.
 
 
-**0.2.0** - _July 7 2013_
+# 0.2.0
+_July 7 2013_
 
 * Added xCal support (XML-encoded iCalendar objects).
 * Added property cardinality validation to `ICalendar.validate()`.
 
-**0.1.0** - _June 25 2013_
+# 0.1.0
+_June 25 2013_
 
 * First release.
