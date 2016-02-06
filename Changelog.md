@@ -1,4 +1,5 @@
-# 0.4.5-SNAPSHOT
+# 0.4.5
+_February 6, 2016_
 
 * Added `equals()` and `hashCode()` methods to all component, property, and parameter classes.  This allows you to check two `ICalendar` objects for value equality.
 * Added the ability to make **deep copies** of component and property objects.  For example, to make a copy of an `ICalendar` object, simply invoke its copy constructor.
