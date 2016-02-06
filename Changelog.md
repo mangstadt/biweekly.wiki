@@ -7,7 +7,7 @@
 * Parameter values are no longer quietly modified to remove or replace invalid characters. All characters are now allowed, except for the ones that break the syntax (in which case, an exception is thrown). Spec-compliant character checks have been moved to the validation framework (see [ICalendar#validate()](http://mangstadt.github.io/biweekly/javadocs/latest/biweekly/ICalendar.html#validate(biweekly.ICalVersion))).
 * Fixed a bug that prevented period date/time values from being parsed according to their assigned timezones.
 * Fixed a bug that prevented ATTENDEE and ORGANIZER properties from being parsed correctly if the value's URI scheme ("mailto") was in upper case.
-* Fixed a bug that allowed UTF-16 surrogate pairs to be split up across folded lines.
+* Prevented UTF-16 surrogate pairs from being split up across folded lines.
 * Improved performance by removing some regular expressions.
 * Renamed `XCalDocument.add(ICalendar)` to `addICalendar(ICalendar)`.
 * Improved the return values of some of the `ICalComponent` class's getter/setter methods.  For example, `removeProperty()` now returns `true` if the property was found.
