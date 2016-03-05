@@ -1,21 +1,24 @@
 # How do I create an all-day event?
 
-The iCalendar specification does not provide a way to explicitly flag an event as an "all-day" event.  So, it all depends on how the consuming application interprets the iCalendar data.  One way that probably works across many implementations is to (1) set the start date to a date value (without a time component) and (2) set the duration to "1 day".
+Set the `DTSTART` property to a date value and do not specify an end date (see: [RFC 5546 Section 4.1.5](http://tools.ietf.org/html/rfc5546#section-4.1.5)).
 
 ```java
 VEvent event = new VEvent();
 Date start = ...
 event.setDateStart(start, false);
-event.setDuration(new Duration.Builder().days(1).build());
 ```
 
 # How do I cancel an existing event?
 
+(see: [RFC 5546 Section 4.1.3](http://tools.ietf.org/html/rfc5546#section-4.1.3))
+
 ```java
 ICalendar ical = new ICalendar();
+ical.setMethod("CANCEL");
 VEvent event = new VEvent();
-event.setStatus(Status.cancelled());
-event.setUid(...);    //the UID of the existing event
+event.setOrganizer("jdoe@example.com"); //the organizer of the existing event
+event.setUid(...); //the UID of the existing event
 event.setSequence(2); //increment the sequence number of the existing event
+event.addComment(...); //optional: describe why it was cancelled
 ical.addEvent(event);
 ```
