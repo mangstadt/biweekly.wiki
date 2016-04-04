@@ -1,3 +1,17 @@
+# 0.4.6-SNAPSHOT
+
+* Added a `getDateIterator()` method to certain component classes (such as VEVENT).  The iterator returned by this method iterates over all the dates that are defined by the union of the RRULE, RDATE, EXRULE, and EXDATE properties.
+* Added support for [draft-ietf-calext-extensions](https://tools.ietf.org/html/draft-ietf-calext-extensions-01).
+* Added helper methods to the [Method](http://mangstadt.github.io/biweekly/javadocs/latest/index.html?biweekly/property/Method.html) property class to support the values defined in [RFC 5546](http://tools.ietf.org/html/rfc5546).
+* Removed various "add/remove" methods from the property classes that simply add and remove elements from a `List` (for example `RecurrenceDates.addDate()`).  Instead, use the getter method to get the `List` object, and perform your modifications on that.
+* Made the `List` objects returned by component classes immutable to avoid problems that could occur if the developer thinks they are backed by the component object.
+* Modified serialization logic to ensure that the VERSION and PRODID properties are the first properties to be written (in that order).  This is not required by the specs, but may help with interoperability, since all the examples in the specs do this.
+* Modified serialization logic to ensure that the VTIMEZONE components are the first components to be written.  This is not required by the specs, but may help with interoperability, since all the examples in the specs do this.
+* Fixed multiple issues with the ATTACH property not handling Content ID values correctly.
+* Fixed an issue with VEVENT validation where it thought CANCELLED was a valid status value under vCal 1.0.
+* Updated commons-codec code to the latest version (1.10).
+* Removed unnecessary commons-codec files.
+
 # 0.4.5
 _February 6, 2016_
 
