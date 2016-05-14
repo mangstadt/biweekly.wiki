@@ -1,16 +1,27 @@
 # 0.4.6-SNAPSHOT
 
-* Added a `getDateIterator()` method to certain component classes (such as VEVENT).  The iterator returned by this method iterates over all the dates that are defined by the union of the RRULE, RDATE, EXRULE, and EXDATE properties.
+* Improved this library's multimap implementation ([`ListMultimap`](http://mangstadt.github.io/biweekly/javadocs/latest/index.html?biweekly/util/ListMultimap.html)) so that `List` objects returned by its `get()` method are backed by the multimap.  In other words, any changes that are made to these `List` objects will update the multimap, and vice versa. This effects the following:
+  * `List` objects returned by the [`ICalendar`](http://mangstadt.github.io/biweekly/javadocs/latest/index.html?biweekly/ICalendar.html) class and other component classes, which hold property and component objects.
+  * `List` objects returned by the [`ICalParameters`](http://mangstadt.github.io/biweekly/javadocs/latest/index.html?biweekly/parameter/ICalParameters.html) class, which hold parameter values.
+* In response to the above change, various "add/remove" methods were removed from the property classes that simply added and removed elements from a `List` (for example `RecurrenceDates.addDate()`). This was done to remove cruft from the API. Instead, use the getter method to get the `List` object, and perform your modifications on that.
 * Added support for [draft-ietf-calext-extensions](https://tools.ietf.org/html/draft-ietf-calext-extensions-01).
-* Added helper methods to the [Method](http://mangstadt.github.io/biweekly/javadocs/latest/index.html?biweekly/property/Method.html) property class to support the values defined in [RFC 5546](http://tools.ietf.org/html/rfc5546).
-* Removed various "add/remove" methods from the property classes that simply add and remove elements from a `List` (for example `RecurrenceDates.addDate()`). This was done to remove cruft from the API. Instead, use the getter method to get the `List` object, and perform your modifications on that.
-* Made the `List` objects returned by component classes immutable to avoid problems that could occur if the developer thinks they are backed by the component object.
+* Added helper methods to the [`Method`](http://mangstadt.github.io/biweekly/javadocs/latest/index.html?biweekly/property/Method.html) property class to support the values defined in [RFC 5546](http://tools.ietf.org/html/rfc5546).
+* Added a `getDateIterator()` method to certain component classes (such as VEVENT).  The iterator returned by this method iterates over all the dates that are defined by the union of the RRULE, RDATE, EXRULE, and EXDATE properties.
+* Fixed some bugs in the way that the `RecurrenceRule.getDateIterator()` method iterated over the dates in a RRULE.
 * Modified serialization logic to ensure that the VERSION and PRODID properties are the first properties to be written (in that order).  This is not required by the specs, but may help with interoperability.
 * Modified serialization logic to ensure that the VTIMEZONE components are the first components to be written.  This is not required by the specs, but may help with interoperability.
+* Improved performance when parsing iCalendars that have date property values which reference VTIMEZONE components.
 * Fixed multiple issues with the ATTACH property not handling Content ID values correctly.
 * Fixed an issue with VEVENT validation where it thought CANCELLED was a valid status value under vCal 1.0.
-* Updated commons-codec code to the latest version (1.10).
-* Removed unnecessary commons-codec files.
+* Improved jCal (JSON) pretty printing by making use of jackson's pretty printing framework.
+* Added optional support for jackson-databind.
+* Renamed the various `indent()` methods for jCals to `prettyPrint()`.
+* Fixed an issue with xCals where experimental properties with "unknown" data types were parsed incorrectly under certain circumstances.
+* Fixed a round-tripping issue with xCals and jCals where experimental properties with backslash-escaped characters were double-escaped when parsed.
+* The names of experimental properties in xCals are now converted to upper-case when parsed.
+* Updated the embedded [commons-codec](http://commons.apache.org/proper/commons-codec/) code to the latest version (1.10).
+* Removed unnecessary [commons-codec](http://commons.apache.org/proper/commons-codec/) source files.
+* Moved the google-rfc2445 source files to a different package to prevent conflicts if the library is already on the classpath.
 
 # 0.4.5
 _February 6, 2016_
