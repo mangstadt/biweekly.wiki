@@ -1,4 +1,5 @@
-# 0.4.6-SNAPSHOT
+# 0.4.6
+_May 17, 2016_
 
 * Improved this library's multimap implementation ([`ListMultimap`](http://mangstadt.github.io/biweekly/javadocs/latest/index.html?biweekly/util/ListMultimap.html)) so that `List` objects returned by its `get()` method are backed by the multimap.  In other words, any changes that are made to these `List` objects will update the multimap, and vice versa. This effects the following:
   * `List` objects returned by the [`ICalendar`](http://mangstadt.github.io/biweekly/javadocs/latest/index.html?biweekly/ICalendar.html) class and other component classes, which hold property and component objects.
