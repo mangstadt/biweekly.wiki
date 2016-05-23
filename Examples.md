@@ -66,7 +66,6 @@ event.setDuration(new Duration.Builder().days(1).build());
 
 ```java
 ICalendar ical = new ICalendar();
-ical.setMethod("CANCEL");
 VEvent event = new VEvent();
 event.setStatus(Status.cancelled());
 event.setUid(...);    //the UID of the existing event
