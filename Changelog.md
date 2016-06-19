@@ -1,3 +1,10 @@
+# 0.4.7-SNAPSHOT
+_under development_
+
+* Added XXE protection when parsing xCals.
+* Fixed some issues regarding iterating over the dates in a recurrence iterator for an all-day event (an event where the start date does not have a time component) ([Issue 47](https://github.com/mangstadt/biweekly/issues/47)).
+* `ICalReader` now assumes the iCalendar object being parsed is in 2.0 format until a `VERSION` property is read. This can be changed by calling `ICalReader.setDefaultVersion()` ([Issue 48](https://github.com/mangstadt/biweekly/issues/48)).
+
 # 0.4.6
 _May 17, 2016_
 
