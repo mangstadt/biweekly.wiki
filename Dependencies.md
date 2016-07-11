@@ -8,14 +8,14 @@ JSON library used for parsing and writing jCals (JSON-encoded iCalendar files). 
 
 **[Apache Commons Codec](http://commons.apache.org/codec/)** *embedded*  
 Maven coordinates: `commons-codec:commons-codec:1.6`  
-Utility library providing common decoder/encoder algorithms. Selected portions of this library's source code have been inserted directly into the biweekly code base in order to resolve an Android compatibility issue (see [this discussion](https://groups.google.com/forum/?fromgroups=#!topic/ez-vcard-discuss/w2TK7yetwr8)).
+Utility library providing common decoder/encoder algorithms (notably, base64 and quoted-printable). Selected portions of this library's source code have been inserted directly into the biweekly code base in order to resolve an Android compatibility issue (see [this discussion](https://groups.google.com/forum/?fromgroups=#!topic/ez-vcard-discuss/w2TK7yetwr8)).
 
 **[google-rfc-2445](https://code.google.com/p/google-rfc-2445/)** *embedded*  
 Maven coordinates: *none*  
-Provides functionality that iterates over the dates in a recurrence rule. This library's source code has been inserted directly into the biweekly code base, due to the fact that the author has not made the project available via Maven Central.
+Used to process timezone definitions and also to iterate over the dates in any given RRULE. This library's source code has been inserted directly into the biweekly code base. Some slight modifications were made to the source code to fix some bugs.
 
 **[tzurl.org](http://tzurl.org)**  
-biweekly makes use of this website when it needs to write timezone information to an iCalendar file.
+biweekly downloads VTIMEZONE component definitions from this website.
 
 Maven-enabled projects can exclude dependencies like so:
 
