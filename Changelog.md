@@ -2,15 +2,26 @@
 _under development_
 
 * Added XXE protection when parsing xCals.
-* Fixed some issues regarding iterating over the dates in a recurrence iterator for an all-day event (an event where the start date does not have a time component) ([Issue 47](https://github.com/mangstadt/biweekly/issues/47)).
-* Fixed a bug that prevented an iCalendar object from being read if it didn't have a VERSION property. [`ICalReader`](http://mangstadt.github.io/biweekly/javadocs/latest/index.html?biweekly/io/text/ICalReader.html) now assumes the iCalendar object being parsed is in 2.0 format until it encounters a `VERSION` property. This can be changed by calling `ICalReader.setDefaultVersion()` ([Issue 48](https://github.com/mangstadt/biweekly/issues/48)).
-* Fixed a bug with recurrence rule date iterators that occurred when the `DateIterator.advanceTo()` method was used ([Issue 49](https://github.com/mangstadt/biweekly/issues/49)).
-* The [`TzUrlDotOrgGenerator`](http://mangstadt.github.io/biweekly/javadocs/latest/index.html?biweekly/io/TzUrlDotOrgGenerator.html) class now returns a copy of the VTIMEZONE component it downloads so that its cached copy cannot get modified.
+* Fixed some issues regarding iterating over the dates in a recurrence iterator for an all-day event (an event where the start date does not have a time component) ([Issue 47]).
+* Fixed a bug that prevented an iCalendar object from being read if it didn't have a VERSION property. [`ICalReader`] now assumes the iCalendar object being parsed is in 2.0 format until it encounters a `VERSION` property. This can be changed by calling `ICalReader.setDefaultVersion()` ([Issue 48]).
+* Fixed a bug with recurrence rule date iterators that occurred when the `DateIterator.advanceTo()` method was used ([Issue 49]).
+* The [`TzUrlDotOrgGenerator`] class now returns a copy of the VTIMEZONE component it downloads so that its cached copy cannot get modified.
+* The [`TzUrlDotOrgGenerator`] class no longer implements `VTimezoneGenerator`.
+* Removed the `VTimezoneGenerator` interface.
 * Improved the way in which timezone definitions are handled:
-  * The [`TimezoneInfo`](http://mangstadt.github.io/biweekly/javadocs/latest/index.html?biweekly/io/TimezoneInfo.html) object that used to be associated with the reader/writer classes is now associated with the `ICalendar` object itself. This is useful for when you want to calculate the dates in a recurrence rule, which needs to know the original timezone the start date was formatted in.
-  * Timezone definitions are now stored in a [`TimezoneAssignment`](http://mangstadt.github.io/biweekly/javadocs/latest/index.html?biweekly/io/TimezoneAssignment.html) object.  This object couples a Java `TimeZone` object with its equivalent (a) VTIMEZONE iCalendar component OR (b) global ID, making them easier to work with.
-  * The TZID properties of VTIMEZONE components are no longer required to be the same as the ID of their equivalent Java `TimeZone` objects when writing `ICalendar` objects.
-  * Added a convenience method to the writer classes (`setGlobalTimezone()`) that lets you set a timezone to format all date/time values in, regardless of each individual `ICalendar's` timezone definitions.
+  * The [`TimezoneInfo`] object that used to be associated with the reader/writer classes is now associated with the [`ICalendar`] object itself. This is useful for when you want to calculate the dates in a recurrence rule, which needs to know the original timezone the start date was formatted in.
+  * Timezone definitions are now stored in a [`TimezoneAssignment`] object.  This object couples a Java `TimeZone` object with its equivalent (a) VTIMEZONE component or (b) global ID.
+  * The TZID properties of VTIMEZONE components are no longer required to be the same as the ID of their equivalent Java `TimeZone` objects when writing [`ICalendar`] objects.
+  * Added a convenience method to the writer classes (`setGlobalTimezone()`) that lets you set a timezone to format all date/time values in, regardless of each individual [`ICalendar`]'s timezone definitions.
+
+[Issue 47]: https://github.com/mangstadt/biweekly/issues/47
+[Issue 48]: https://github.com/mangstadt/biweekly/issues/48
+[Issue 49]: https://github.com/mangstadt/biweekly/issues/49
+[`ICalendar`]: http://mangstadt.github.io/biweekly/javadocs/latest/index.html?biweekly/ICalendar.html
+[`ICalReader`]: http://mangstadt.github.io/biweekly/javadocs/latest/index.html?biweekly/io/text/ICalReader.html
+[`TimezoneInfo`]: http://mangstadt.github.io/biweekly/javadocs/latest/index.html?biweekly/io/TimezoneInfo.html
+[`TimezoneAssignment`]: http://mangstadt.github.io/biweekly/javadocs/latest/index.html?biweekly/io/TimezoneAssignment.html
+[`TzUrlDotOrgGenerator`]: http://mangstadt.github.io/biweekly/javadocs/latest/index.html?biweekly/io/TzUrlDotOrgGenerator.html
 
 # 0.4.6
 _May 17, 2016_
