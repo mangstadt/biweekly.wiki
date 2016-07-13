@@ -1,78 +1,222 @@
-#Writing iCalendar objects with timezones
+**Note: This page refers to versions 0.5.0 and later.  See the [[Timezones-0.4.6]] if you are using an earlier version.**
 
-By default, biweekly will output all date-time property values in **UTC time**.  For example, let's say that the default timezone of the local computer's JVM is set to "America/New_York", which, at this moment in time, is 4 hours behind UTC.  When written to an iCal file, if the `java.util.Date` object is constructed using the default timezone, its hour component will be 4 hours ahead of whatever hour value it was assigned in the Java code because it was converted to UTC.
+#The Data Model
 
-```java
-//JVM's timezone is "America/New_York" (4 hours behind UTC)
-Calendar c = Calendar.getInstance();
-c.clear();
-c.set(Calendar.YEAR, 2013);
-c.set(Calendar.MONTH, Calendar.JUNE);
-c.set(Calendar.DATE, 27);
-c.set(Calendar.HOUR_OF_DAY, 13); //this is "17" in UTC time
-Date start = c.getTime();
+##TimezoneInfo class
 
-DateStart dateStart = new DateStart(start);
-//outputs as: "DTSTART:20130627T170000Z"
-```
+biweekly keeps all timezone-related information separate from the [`ICalendar`] data model.  It stores this information in a [`TimezoneInfo`] object, which can be retrieved by calling `ICalendar.getTimezoneInfo()`.
 
-If you want to output date/time property values in a timezone other than UTC, you may pass a `java.util.TimeZone` object into `ICalWriter` before invoking the `write()` method.  An appropriate `VTIMEZONE` component will automatically be downloaded from [tzurl.org](http://tzurl.org) and included in the written iCalendar object.
+[`TimezoneInfo`] can be used to retrieve the timezone information from a parsed iCalendar object.  For example, it records what timezone a particular property was originally formatted in.  It also stores the original VTIMEZONE components that were in the parsed iCalendar object.
 
 ```java
-//JVM's default timezone is "America/New_York"
-Calendar c = Calendar.getInstance();
-c.clear();
-c.set(Calendar.YEAR, 2013);
-c.set(Calendar.MONTH, Calendar.JUNE);
-c.set(Calendar.DATE, 27);
-c.set(Calendar.HOUR_OF_DAY, 13); //this is "10" in LA time
-Date start = c.getTime();
+ICalReader reader = ...
+ICalendar ical = reader.readNext();
+reader.close();
 
-VEvent event = new VEvent();
-event.setDateStart(start);
+TimezoneInfo tzinfo = ical.getTimezoneInfo();
+Collection<VTimezone> components = tzinfo.getComponents();
+TimezoneAssignment dstartTimezone = tzinfo.getTimezone(ical.getEvents(0).getDateStart());
 
-ICalendar ical = new ICalendar();
-ical.addEvent(event);
-
-Writer writer = ...
-ICalWriter icalWriter = new ICalWriter(writer, ICalVersion.V2_0);
-
-//optional: Use Outlook-friendly VTIMEZONE components:
-icalWriter.getTimezoneInfo().setGenerator(new TzUrlDotOrgGenerator(true));
-
-//output date/time values in LA time
-TimeZone tz = TimeZone.getTimeZone("America/Los_Angeles");
-icalWriter.getTimezoneInfo().setDefaultTimeZone(tz);
-
-icalWriter.write(ical);
+//this will always be empty because biweekly does not consider VTIMEZONE components to be part of the actual iCalendar data
+assertTrue(ical.getComponents(VTimezone.class).isEmpty());
 ```
 
-(Note that both of the dates from the above examples **are the same**.  They both represent the same moment in time, they are just displayed in different timezones!)
-
-You may construct your own VTIMEZONE component if you like.  First, call `assign()` to assign your VTIMEZONE component to a Java `TimeZone` object.  Then, pass the `TimeZone` object into the `setDefaultTimeZone()` method as shown in the previous example.
+[`TimezoneInfo`] can also be used to define what timezones to use when writing an [`ICalendar`] object to an output stream. For example, you can parse an iCalendar file that uses New York time, and then write it back out using Paris time.
 
 ```java
 ICalendar ical = ...
-ICalWriter icalWriter = ...
 
-//output date/time values in LA time
-TimeZone tz = TimeZone.getTimeZone("America/Los_Angeles");
-VTimezone component = ...
-icalWriter.getTimezoneInfo().assign(component, tz);
-icalWriter.getTimezoneInfo().setDefaultTimeZone(tz);
+TimezoneInfo tzinfo = ical.getTimezoneInfo();
+TimezoneAssignment paris = ...
+tzinfo.setDefaultTimezone(paris);
 
-icalWriter.write(ical);
+ICalWriter writer = ...
+writer.write(ical);
+writer.close();
+```
+
+##TimezoneAssignment class
+
+The [`TimezoneAssignment`] class is used to define each timezone.  This object stores the following information:
+
+1. A Java `TimeZone` object that is used to do that actual formatting and parsing of the date-time values.
+1. ONE of the following:
+  * A **VTIMEZONE component** that contains the equivalent timezone definition in iCalendar form.
+  * OR a **global ID** that represents the timezone.
+  
+The next section describes the difference between VTIMEZONE components and global IDs.
+  
+#Two Approaches to Defining Timezones
+  
+##VTIMEZONE Component
+
+A VTIMEZONE component contains the actual definition of a timezone. Most iCalendar consumers/producers seem use this approach.
+
+Below is an iCalendar object that contains an event with a start date that is formatted in New York time.  Note that the VTIMEZONE component in this example has been shortened dramatically--the actual definition (taken from [tzurl.org]) is 237 lines long.  The DTSTART property uses the TZID parameter to link it to the VTIMEZONE component (the TZID **parameter** matches the TZID **property**).
+
+```
+BEGIN:VCALENDAR
+VERSION:2.0
+BEGIN:VTIMEZONE
+TZID:America/New_York
+TZURL:http://tzurl.org/zoneinfo/America/New_York
+X-LIC-LOCATION:America/New_York
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+DTSTART:20070311T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+DTSTART:20071104T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+...
+END:VTIMEZONE
+BEGIN:VEVENT
+DTSTART;TZID=America/New_York:20160712T203500
+END:VEVENT
+END:VCALENDAR
+```
+
+##Global ID
+
+By contrast, global IDs are much more light-weight.  The reason for this is that they do not include the actual timezone definition like VTIMEZONE components do.  They rely on the client parsing the iCalendar file to know how to parse a date in that timezone.
+
+The downside to this approach is that the iCalendar specification does not define a list of these IDs.  Therefore, the client consuming the iCalendar object must know how to interpret such an ID. However, my guess is that, if a client does support global IDs, they will use IDs found the [public-domain TZ database](http://www.twinsun.com/tz/tz-link.htm), as this is a commonly-used standard (examples: "America/New_York", "Europe/Paris").
+
+The iCalendar object below is the same as the one above, but with a global ID instead of a VTIMEZONE component. Note the `/` character prefixing the TZID parameter value--this is what marks it as a global ID.
+
+```
+BEGIN:VCALENDAR
+VERSION:2.0
+BEGIN:VEVENT
+DTSTART;TZID=/America/New_York:20160712T203500
+END:VEVENT
+END:VCALENDAR
+```
+
+#Writing iCalendar objects with timezones
+
+By default, when you instantiate a fresh `ICalendar` object, biweekly will output all of its date-time property values in **UTC time**.  However, it is possible to change this to a timezone of your choosing.
+
+The example below writes an iCalendar object using New York time. It downloads an appropriate VTIMEZONE component from [tzurl.org].
+
+```java
+//build a TimezoneAssignment object
+boolean compatibleWithOutlookEmailClients = true;
+TimezoneAssignment newYork = TimezoneAssignment.download(
+  TimeZone.getTimeZone("America/New_York"),
+  compatibleWithOutlookEmailClients
+);
+
+//assign it to the ICalendar object
+ICalendar ical = ...
+ical.getTimezoneInfo().setDefaultTimezone(newYork);
+
+//write the ICalendar object
+ICalWriter writer = ...
+writer.write(ical);
+writer.close();
+```
+
+Alternatively, you could use a global ID.
+
+```java
+//build a TimezoneAssignment object
+TimezoneAssignment newYork = new TimezoneAssignment(
+  TimeZone.getTimeZone("America/New_York"),
+  "America/New_York"
+);
+
+//assign it to the ICalendar object
+ICalendar ical = ...
+ical.getTimezoneInfo().setDefaultTimezone(newYork);
+
+//write the ICalendar object
+ICalWriter writer = ...
+writer.write(ical);
+writer.close();
+```
+
+You can even assign timezones to individual properties if you really want to.
+
+```java
+TimezoneAssignment newYork = TimezoneAssignment.download(
+  TimeZone.getTimeZone("America/New_York"),
+  true
+);
+TimezoneAssignment paris = TimezoneAssignment.download(
+  TimeZone.getTimeZone("Europe/Paris"),
+  true
+);
+
+ICalendar ical = ...
+ical.getTimezoneInfo().setDefaultTimezone(newYork);
+DateStart dtstart = ical.getEvents(0).getDateStart();
+ical.getTimezoneInfo().setTimezone(dtstart, paris); //overrides the default timezone
+
+ICalWriter writer = ...
+writer.write(ical);
+writer.close();
+```
+
+If you are writing multiple iCalendar objects to the same output stream, you can instruct the writer to use a global timezone for everything. The global timezone will override the timezone settings in each individual iCalendar object.
+
+```java
+List<ICalendar> icals = ...
+
+TimezoneAssignment newYork = TimezoneAssignment.download(
+  TimeZone.getTimeZone("America/New_York"),
+  true
+);
+
+ICalWriter writer = ...
+writer.setGlobalTimezone(newYork);
+for (ICalendar ical : icals){
+  writer.write(ical);
+}
+writer.close();
 ```
 
 #Parsing iCalendar objects with timezones
 
-As of version 0.4.0, biweekly automatically parses all date/time values according to the VTIMEZONE components that are present in the iCalendar object.
-
-Because biweekly considers VTIMEZONE components to only be necessary for *parsing* an iCalendar object, it does not include these components in the `ICalendar` data model.  However, the VTIMEZONE components of the parsed iCalendar object can be retrieved from the `ICalReader` object if you really need them.
+The timezone information of a parsed iCalendar object is stored in its [`TimezoneInfo`] object.
 
 ```java
-Reader reader = ...
-ICalReader icalReader = new ICalReader(reader);
-ICalendar ical = icalReader.readNext();
-Collection<VTimezone> components = icalReader.getTimezoneInfo().getComponents();
+ICalReader reader = ...
+ICalendar ical = reader.readNext();
+reader.close();
+
+TimezoneInfo tzinfo = ical.getTimezoneInfo();
+TimezoneAssignment dstartTimezone = tzinfo.getTimezone(ical.getEvents(0).getDateStart());
+Collection<VTimezone> allComponents = tzinfo.getComponents();
 ```
+
+One use for this is for calculating recurrence rules. Recurrence rules must know the timezone that the start date was originally formatted in in order to correctly compute the dates.
+
+```java
+ICalendar ical = ...
+TimezoneInfo tzinfo = ical.getTimezoneInfo();
+
+VEvent event = ical.getEvents(0);
+DateStart dtstart = event.getDateStart();
+
+TimeZone timezone;
+if (tzinfo.isFloating(dtstart)){
+  timezone = TimeZone.getDefault();
+} else {
+  TimezoneAssignment dtstartTimezone = tzinfo.getTimezone(dtstart);
+  timezone = (dtstartTimezone == null) ? TimeZone.getTimeZone("UTC") : dtstartTimezone.getTimeZone();
+}
+DateIterator it = event.getDateIterator(timezone);
+```
+
+[`ICalendar`]: http://mangstadt.github.io/biweekly/javadocs/latest/index.html?biweekly/ICalendar.html
+[`TimezoneInfo`]: http://mangstadt.github.io/biweekly/javadocs/latest/index.html?biweekly/io/TimezoneInfo.html
+[`TimezoneAssignment`]: http://mangstadt.github.io/biweekly/javadocs/latest/index.html?biweekly/io/TimezoneAssignment.html
+[tzurl.org]: http://tzurl.org

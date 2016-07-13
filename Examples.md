@@ -3,8 +3,8 @@
 [Creating an iCalendar file](#creating-an-icalendar-file)  
 [Creating an all-day event](#creating-an-all-day-event)  
 [Cancelling an event](#cancelling-an-event)  
-[Formatting dates under a Timezone](#formatting-dates-under-a-timezone)  
-[Using Outlook-friendly Timezone definitions](#using-outlook-friendly-timezone-definitions)
+[Formatting dates under a Timezone](#formatting-all-dates-under-a-timezone)  
+[Calculating the dates in a recurring event](#calculating-the-dates-in-a-recurring-event)
 
 # Parsing an iCalendar file
 
@@ -53,56 +53,67 @@ try {
 
 # Creating an all-day event
 
-The iCalendar specification does not provide a way to explicitly flag an event as an "all-day" event.  So, it all depends on how the consuming application interprets the iCalendar data.  One way that probably works across many implementations is to (1) set the start date to a date value (without a time component) and (2) set the duration to "1 day".
+See: [RFC 5546 Section 4.1.5](http://tools.ietf.org/html/rfc5546#section-4.1.5)
 
 ```java
 VEvent event = new VEvent();
 Date start = ...
 event.setDateStart(start, false);
-event.setDuration(new Duration.Builder().days(1).build());
 ```
 
 # Cancelling an event
 
+See: [RFC 5546 Section 4.1.3](http://tools.ietf.org/html/rfc5546#section-4.1.3)
+
 ```java
 ICalendar ical = new ICalendar();
+ical.setMethod("CANCEL");
 VEvent event = new VEvent();
-event.setStatus(Status.cancelled());
-event.setUid(...);    //the UID of the existing event
+event.setOrganizer("jdoe@example.com"); //the organizer of the existing event
+event.setUid(...); //the UID of the existing event
 event.setSequence(2); //increment the sequence number of the existing event
+event.addComment(...); //optional: describe why it was cancelled
 ical.addEvent(event);
 ```
 
-# Formatting dates under a Timezone
+# Formatting all dates under a Timezone
 
 By default, biweekly writes all date/time values in UTC time, but this can be changed.  See [[Timezones]] for more information on how to work with timezones.
 
 ```java
+TimezoneAssignment newYork = TimezoneAssignment.download(
+  TimeZone.getTimeZone("America/New_York"),
+  true
+);
+
 ICalendar ical = ...
-java.util.TimeZone tz = ...
+ical.getTimezoneInfo().setDefaultTimezone(newYork);
+
 File file = ...
 ICalWriter writer = null;
 try {
 	writer = new ICalWriter(file);
-	writer.getTimezoneInfo().setDefaultTimezone(tz);
 	writer.write(ical);
 } finally {
 	if (writer != null) writer.close();
 }
 ```
 
-# Using Outlook-friendly Timezone definitions
-
-See [[Timezones]] for more information on how to work with timezones.
+# Calculating the dates in a recurring event
 
 ```java
 ICalendar ical = ...
-ICalWriter writer = null;
-try {
-	writer = new ICalWriter(...);
-	writer.getTimezoneInfo().setGenerator(new TzUrlDotOrgGenerator(true));
-	writer.write(ical);
-} finally {
-	if (writer != null) writer.close();
+TimezoneInfo tzinfo = ical.getTimezoneInfo();
+
+VEvent event = ical.getEvents(0);
+DateStart dtstart = event.getDateStart();
+
+TimeZone timezone;
+if (tzinfo.isFloating(dtstart)){
+  timezone = TimeZone.getDefault();
+} else {
+  TimezoneAssignment dtstartTimezone = tzinfo.getTimezone(dtstart);
+  timezone = (dtstartTimezone == null) ? TimeZone.getTimeZone("UTC") : dtstartTimezone.getTimeZone();
 }
+DateIterator it = event.getDateIterator(timezone);
 ```

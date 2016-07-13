@@ -1,5 +1,5 @@
-# 0.4.7-SNAPSHOT
-_under development_
+# 0.5.0
+_July 13, 2016_
 
 * Added XXE protection when parsing xCals.
 * Fixed some issues regarding iterating over the dates in a recurrence iterator for an all-day event (an event where the start date does not have a time component) ([Issue 47]).
