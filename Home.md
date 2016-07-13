@@ -17,8 +17,8 @@ Welcome to the biweekly wiki.  This is where all of biweekly's documentation goe
 
 **3 [[vCalendar support|vCalendar]]**
 
-**4 Working with Timezones**
-4.1 [[0.4.6 and earlier|Timezones-0.4.6]]
+**4 Working with Timezones**  
+4.1 [[0.4.6 and earlier|Timezones-0.4.6]]  
 4.2 [[0.5.0 and later|Timezones]]
 
 **5 Dealing with Non-standard Data**  
