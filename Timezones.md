@@ -203,7 +203,7 @@ One use for this is for calculating recurrence rules. Recurrence rules must know
 ICalendar ical = ...
 TimezoneInfo tzinfo = ical.getTimezoneInfo();
 
-VEvent event = ical.getEvents(0);
+VEvent event = ical.getEvents().get(0);
 DateStart dtstart = event.getDateStart();
 
 TimeZone timezone;
