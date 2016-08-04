@@ -4,7 +4,8 @@
 [Creating an all-day event](#creating-an-all-day-event)  
 [Cancelling an event](#cancelling-an-event)  
 [Formatting dates under a Timezone](#formatting-all-dates-under-a-timezone)  
-[Calculating the dates in a recurring event](#calculating-the-dates-in-a-recurring-event)
+[Calculating the dates in a recurring event](#calculating-the-dates-in-a-recurring-event)  
+[Parsing an RRULE string](#parsing-an-rrule-string)
 
 # Parsing an iCalendar file
 
@@ -117,3 +118,21 @@ if (tzinfo.isFloating(dtstart)){
 }
 DateIterator it = event.getDateIterator(timezone);
 ```
+
+# Parsing an RRULE string
+
+```java
+RecurrenceRuleScribe scribe = new RecurrenceRuleScribe();
+ParseContext context = new ParseContext();
+context.setVersion(ICalVersion.V2_0);
+RecurrenceRule rrule = scribe.parseText("FREQ=WEEKLY;INTERVAL=2", null, new ICalParameters(), context);
+Recurrence recur = rrule.getValue();
+
+Date start = ...
+TimeZone timezone = ...
+DateIterator it = rrule.getDateIterator(start, timezone);
+while (it.hasNext()) {
+    System.out.println(it.next());
+}
+```
+

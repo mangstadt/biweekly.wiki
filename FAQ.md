@@ -22,3 +22,20 @@ event.setSequence(2); //increment the sequence number of the existing event
 event.addComment(...); //optional: describe why it was cancelled
 ical.addEvent(event);
 ```
+
+# How do I parse an RRULE string?
+
+```java
+RecurrenceRuleScribe scribe = new RecurrenceRuleScribe();
+ParseContext context = new ParseContext();
+context.setVersion(ICalVersion.V2_0);
+RecurrenceRule rrule = scribe.parseText("FREQ=WEEKLY;INTERVAL=2", null, new ICalParameters(), context);
+Recurrence recur = rrule.getValue();
+
+Date start = ...
+TimeZone timezone = ...
+DateIterator it = rrule.getDateIterator(start, timezone);
+while (it.hasNext()) {
+    System.out.println(it.next());
+}
+```
