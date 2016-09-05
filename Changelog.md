@@ -1,3 +1,14 @@
+# 0.6.0
+_under development_
+
+* Refactored plain-text serialization code to use the [vinnie] library.  This library provides generic read/write support for vCard and iCalendar file formats.  This causes the following changes in biweekly:
+  * Escape sequences are no longer recognized in property names or parameter names (this was never intentional in the first place).  For example, previously, the newline escape sequence in the property name "HELLO\nWORLD" would have been replaced with a real newline sequence when parsed.
+  * The `\n` newline escape sequence and `\"` double quote escape sequence are no longer recognized in parameter values, due to not being spec-compliant.  Consider enabling [circumflex accent encoding] if you want to insert these characters into a parameter value.
+  * The individual items in list property values (such as CATEGORIES) are no longer trimmed when parsed.  For example, `CATEGORIES:one, two, three` now yields the list `["one", " two", " three"]` (notice the space character at the beginning of the last two strings).
+
+[circumflex accent encoding]: https://mangstadt.github.io/biweekly/javadocs/latest/biweekly/io/text/ICalWriter.html#setCaretEncodingEnabled(boolean)
+[vinnie]: https://github.com/mangstadt/vinnie
+
 # 0.5.0
 _July 13, 2016_
 
