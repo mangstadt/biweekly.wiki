@@ -2,11 +2,18 @@
 _under development_
 
 * Refactored plain-text serialization code to use the [vinnie] library.  This library provides generic read/write support for vCard and iCalendar file formats.  This causes the following changes in biweekly:
+  * biweekly is now aware of differences in how the iCalendar versions handle whitespace at the beginning of folded lines. Version 1.0 allows multiple whitespace characters to be used, while version 2.0 only allows a single whitespace character to be used.
   * Escape sequences are no longer recognized in property names or parameter names (this was never intentional in the first place).  For example, previously, the newline escape sequence in the property name "HELLO\nWORLD" would have been replaced with a real newline sequence when parsed.
   * The `\n` newline escape sequence and `\"` double quote escape sequence are no longer recognized in parameter values, due to not being spec-compliant.  Consider enabling [circumflex accent encoding] if you want to insert these characters into a parameter value.
   * The individual items in list property values (such as CATEGORIES) are no longer trimmed when parsed.  For example, `CATEGORIES:one, two, three` now yields the list `["one", " two", " three"]` (notice the space character at the beginning of the last two strings).
+* Significantly refactored the code that calculates the dates in recurrence rules (originally taken from the [google-rfc-2445] project).
+  * Removed all serialization code, as it was not used by biweekly.
+  * Removed code that was duplicated in biweekly.  For example, the `RRule` class was removed and replaced with biweekly's `Recurrence` class.
+  * Improved the Javadocs.
+  * Refactored certain parts of the code and unit tests for readability.
 
 [circumflex accent encoding]: https://mangstadt.github.io/biweekly/javadocs/latest/biweekly/io/text/ICalWriter.html#setCaretEncodingEnabled(boolean)
+[google-rfc-2445]: https://code.google.com/archive/p/google-rfc-2445/
 [vinnie]: https://github.com/mangstadt/vinnie
 
 # 0.5.0
