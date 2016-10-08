@@ -1,5 +1,5 @@
-# 0.6.0-SNAPSHOT
-_under development_
+# 0.6.0
+_October 8, 2016_
 
 * Refactored plain-text serialization code to use the [vinnie] library.  This library provides generic read/write support for vCard and iCalendar file formats.  This causes the following changes in biweekly:
   * biweekly is now aware of differences in how the iCalendar versions handle whitespace at the beginning of folded lines. Version 1.0 allows multiple whitespace characters to be used, while version 2.0 only allows a single whitespace character to be used.
