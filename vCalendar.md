@@ -39,7 +39,7 @@ END:VCALENDAR
 
 # Differences between vCalendar and iCalendar
 
-vCalendar is very similar to iCalendar in syntax, but differs in regards to how it represents certain data.  These differences are summarized below.
+vCalendar is very similar to iCalendar in syntax, but differs in regards to how it represents certain data.  These differences are summarized below in no particular order.
 
 **1. Properties with URI values**  
 _vCalendar:_ Assigns a `TYPE=URL` parameter to the property.  
@@ -103,6 +103,11 @@ NEEDS ACTION | ![][2] | ![][3]
 NEEDS-ACTION | ![][3] | ![][2]
 SENT | ![][2] | ![][3]
 TENTATIVE | ![][2] | ![][2]
+
+**12. `CREATED` vs `DCREATED` property name**  
+The property that defines the time that the calendar information was created is named differently.  
+_vCalendar:_ The property is named `DCREATED`.  
+_iCalendar:_ The property is named `CREATED`.
 
 [1]: http://www.imc.org/pdi/pdiproddev.html
 [2]: https://github.com/mangstadt/biweekly/wiki/images/check.png
