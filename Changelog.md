@@ -1,3 +1,12 @@
+# 0.6.1-SNAPSHOT
+_under development_
+
+* Fixed a bug that prevented the [`Biweekly`] class from writing iCalendar objects to a file.
+* Exposed the property value string constants of all "enum" property classes (for example, `Method.REQUEST`).
+* Fixed a bug that prevented duration values beginning with "+" from being parsed.
+
+[`Biweekly`]: http://mangstadt.github.io/biweekly/javadocs/latest/index.html?biweekly/Biweekly.html
+
 # 0.6.0
 _October 8, 2016_
 
