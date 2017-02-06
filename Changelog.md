@@ -4,6 +4,12 @@ _under development_
 * Fixed a bug that prevented the [`Biweekly`] class from writing iCalendar objects to a file.
 * Exposed the property value string constants of all "enum" property classes (for example, `Method.REQUEST`).
 * Fixed a bug that prevented duration values beginning with "+" from being parsed.
+* Improved performance of date parsing.
+* Added support for the following timestamp formats:
+  * Timestamps that lack the minute component of the UTC offset (e.g. "20161231T131000-05").
+  * Timestamps that contain a fraction-of-a-second component (e.g. "20161231T131000.1548").
+* Fixed an issue regarding how characters are escaped in version 1.0 iCalendar objects (see [this issue](https://github.com/mangstadt/ez-vcard/issues/67)).
+* Parse warnings are now represented by the `ParseWarning` class, instead of a String.  This gives you access to more information about the warning, such as the warning code and line number.
 
 [`Biweekly`]: http://mangstadt.github.io/biweekly/javadocs/latest/index.html?biweekly/Biweekly.html
 
