@@ -1,5 +1,5 @@
-# 0.6.1-SNAPSHOT
-_under development_
+# 0.6.1
+_February 19, 2017_
 
 * Fixed a bug that prevented the [`Biweekly`] class from writing iCalendar objects to a file.
 * Exposed the property value string constants of all "enum" property classes (for example, `Method.REQUEST`).
