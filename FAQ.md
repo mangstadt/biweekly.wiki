@@ -39,3 +39,14 @@ while (it.hasNext()) {
     System.out.println(it.next());
 }
 ```
+
+# How do I generate an RRULE string?
+
+```java
+Recurrence recur = new Recurrence.Builder(Frequency.WEEKLY).interval(2).build();
+RecurrenceRule rrule = new RecurrenceRule(recur);
+WriteContext context = new WriteContext(ICalVersion.V2_0, new TimezoneInfo(), null);
+RecurrenceRuleScribe scribe = new RecurrenceRuleScribe();
+System.out.println(scribe.writeText(rrule, context));
+//prints: FREQ=WEEKLY;INTERVAL=2
+```
