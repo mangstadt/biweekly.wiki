@@ -10,7 +10,7 @@ X-IMPORTANCE:1
 END:VCALENDAR
 ```
 
-##1 Retrieving Experimental Properties
+## 1 Retrieving Experimental Properties
 
 To get an experimental property, call the `getExperimentalProperty(String)` method.  This returns the first property with that name in the form of a `RawProperty` object.
 
@@ -30,7 +30,7 @@ for (RawProperty property : properties){
 }
 ```
 
-##2 Creating Experimental Properties
+## 2 Creating Experimental Properties
 
 To add an experimental property to an iCalendar object, call the `addExperimentalProperty(String, String)` method.  The method (1) creates a `RawProperty` object, (2) adds it to the iCalendar object, and (3) returns the `RawProperty` object.  Returning the created object allows you to assign parameters to the property, if necessary.
 
@@ -40,13 +40,13 @@ RawProperty property = ical.addExperimentalProperty("X-IMPORTANCE", "1");
 property.setParameter("X-FOO", "bar");
 ```
 
-##3 Creating a plugin
+## 3 Creating a plugin
 
 biweekly supports a plugin system that allows you to marshal and unmarshal experimental properties into Java objects.  It requires the creation of a property class and a scribe class.  This system can also be used to override the scribes of the standard properties, if need be.
 
 The example below will create property and scribe classes for our "`X-IMPORTANCE`" example.
 
-###3.1 Property class
+### 3.1 Property class
 
 The property class extends `ICalProperty`.  The property can hold either a text value (like "high" or "low") or a number (like "0" or "10").
 
@@ -97,7 +97,7 @@ public class Importance extends ICalProperty {
 
 The `validate()` method is optional.  It validates the contents of the object when `ICalendar.validate()` is called.  The first parameter, `parentComponents`, contains the hierarchy of components to which the property belongs.  For example, if the property is inside of a `VEVENT` component, which is inside of an `VCALENDAR` component, index 0 of the list would be an `ICalendar` object and index 1 of the list would be an `VEvent` object (the first element of the list will always be an `ICalendar` object).  The validation warnings are added to the `warnings` list.
 
-###3.2 Scribe class
+### 3.2 Scribe class
 
 The scribe class is responsible for reading/writing the property to/from the actual data stream (such as an ".ics" file).  It extends the `ICalPropertyScribe` class.
 
@@ -226,21 +226,21 @@ public class ImportanceScribe extends ICalPropertyScribe<Importance> {
 }
 ```
 
-####3.2.1 Constructor
+#### 3.2.1 Constructor
 
 The property class, the name of the property, and the property's default data type are passed into the parent constructor.
 
-####3.2.2 _prepareParameters
+#### 3.2.2 _prepareParameters
 
 The `_prepareParameters()` method allows you to modify the property's parameters before the property is written.  The second argument of the method is a **copy** of the property's parameters, and is the object to which you should make the modifications.  A copy is made so that the property object itself does not get modified every time it is written.
 
-####3.2.3 _writeText
+#### 3.2.3 _writeText
 
 The `_writeText()` method marshals the property's value to a string for a plain-text iCalendar object.
 
 A `SkipMeException` can be thrown if it is determined that the property should NOT be written out to the data stream.
 
-####3.2.4 _parseText
+#### 3.2.4 _parseText
 
 The `_parseText()` method is responsible for creating the Java object, based on what is read from a plain-text iCalendar data stream.
 
@@ -248,13 +248,13 @@ A `SkipMeException` can be thrown if it is determined that the property should N
 
 A `CannotParseException` can be thrown if the property value cannot be parsed and a Java object cannot be created.  When this happens, the property is instead unmarshalled as an experimental property, which means that its raw value can still be retrieved by calling the `getExperimentalProperty(String)` method on the component object that the property belongs to. The exception message will be logged as a warning. Warnings can be retrieved using the `ICalReader.getWarnings()` method.
 
-####3.2.4 _writeXml
+#### 3.2.4 _writeXml
 
 The `_writeXml()` method marshals the property's value to an XML document (xCal standard). The `XCalElement` object is the element which contains the iCalendar property. It wraps a `org.w3c.dom.Element` object, adding xCal-specific functionality. The raw `org.w3c.dom.Element` object can be retrieved by calling `XCalElement.getElement()`.
 
 A `SkipMeException` can be thrown if it is determined that the property should NOT be written out to the data stream.
 
-####3.2.5 _parseXml
+#### 3.2.5 _parseXml
 
 The `_parseXml()` method is responsible for creating the Java object, based on what is read from the XML document (xCal standard).  The `XCalElement` object is the element which contains the iCalendar property. It wraps a `org.w3c.dom.Element` object, adding xCal-specific functionality. The raw `org.w3c.dom.Element` object can be retrieved by calling `XCalElement.getElement()`.
 
@@ -264,7 +264,7 @@ A `SkipMeException` can be thrown if it is determined that the property should N
 
 A `CannotParseException` can be thrown if the property value cannot be parsed and a Java object cannot be created.  When this happens, the property is instead unmarshalled as an experimental property, which means that its raw value can still be retrieved by calling the `getExperimentalProperty(String)` method on the component object that the property belongs to. The exception message will be logged as a warning. Warnings can be retrieved using the `ICalReader.getWarnings()` method.
 
-####3.2.6 _writeJson
+#### 3.2.6 _writeJson
 
 The `_writeJson()` method marshals the property's value to a JSON document (jCal standard).  The method returns a `JCalValue` object, which represents the property's value and data type in JSON form.
 
@@ -291,7 +291,7 @@ JCalValue value = JCalValue.structured(1, Arrays.asList(2, 3), 4);
 
 A `SkipMeException` can be thrown if it is determined that the property should NOT be written out to the data stream.
 
-####3.2.7 _parseJson
+#### 3.2.7 _parseJson
 
 The `_parseXml()` method is responsible for creating the Java object, based on what is read from the XML document (xCal standard).  The `XCalElement` object is the element which contains the iCalendar property. It wraps a `org.w3c.dom.Element` object, adding xCal-specific functionality. The raw `org.w3c.dom.Element` object can be retrieved by calling `XCalElement.getElement()`.
 
@@ -309,9 +309,9 @@ A `SkipMeException` can be thrown if it is determined that the property should N
 
 A `CannotParseException` can be thrown if the property value cannot be parsed and a Java object cannot be created.  When this happens, the property is instead unmarshalled as an experimental property, which means that its raw value can still be retrieved by calling the `getExperimentalProperty(String)` method on the component object that the property belongs to. The exception message will be logged as a warning. Warnings can be retrieved using the `JCalReader.getWarnings()` method.
 
-###3.3 Plugin Usage
+### 3.3 Plugin Usage
 
-####3.3.1 Reading
+#### 3.3.1 Reading
 
 Before an iCalendar data stream is parsed, the scribe class must be registered with the reader object. Then, once an `ICalendar` object has been read, the instances of the property can be retrieved by calling the `getProperty(Class)` method.
 
@@ -336,7 +336,7 @@ ICalendar ical = icalReader.readNext();
 Importance property = ical.getProperty(Importance.class);
 ```
 
-####3.3.2 Writing
+#### 3.3.2 Writing
 
 To add instances of the property to the iCalendar object, call the `addProperty()` method on the component that the property belongs to.  Then, register the scribe class with the writer object and perform the write operation.
 

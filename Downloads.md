@@ -17,7 +17,7 @@
 | *0.2.0* | _2013-07-07_ | [JAR](http://search.maven.org/remotecontent?filepath=net/sf/biweekly/biweekly/0.2.0/biweekly-0.2.0.jar) &bull; [JAR with Dependencies](http://mangstadt.github.io/biweekly/downloads/0.2.0/biweekly-0.2.0-with-deps.zip) &bull; [Source](http://search.maven.org/remotecontent?filepath=net/sf/biweekly/biweekly/0.2.0/biweekly-0.2.0-sources.jar) &bull; Javadocs ([JAR](http://search.maven.org/remotecontent?filepath=net/sf/biweekly/biweekly/0.2.0/biweekly-0.2.0-javadoc.jar) \| [HTML](http://mangstadt.github.io/biweekly/javadocs/0.2.0/index.html)) |
 | *0.1.0* | _2013-06-25_ | [JAR](http://search.maven.org/remotecontent?filepath=net/sf/biweekly/biweekly/0.1.0/biweekly-0.1.0.jar) &bull; [JAR with Dependencies](http://mangstadt.github.io/biweekly/downloads/0.1.0/biweekly-0.1.0-with-deps.zip) &bull; [Source](http://search.maven.org/remotecontent?filepath=net/sf/biweekly/biweekly/0.1.0/biweekly-0.1.0-sources.jar) &bull; Javadocs ([JAR](http://search.maven.org/remotecontent?filepath=net/sf/biweekly/biweekly/0.1.0/biweekly-0.1.0-javadoc.jar) \| [HTML](http://mangstadt.github.io/biweekly/javadocs/0.1.0/index.html)) |
 
-#Maven
+# Maven
 
 ```xml
 <dependency>

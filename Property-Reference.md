@@ -1,4 +1,4 @@
-#ACTION
+# ACTION
 
 Defines the type of action to invoke when an alarm is triggered.
 
@@ -28,7 +28,7 @@ if (action.isAudio()) {
 
 ---
 
-#ATTACH
+# ATTACH
 
 Represents a binary resource that is associated with an event, to-do task, journal entry, or alarm.
 
@@ -61,7 +61,7 @@ Attachment attach = new Attachment("image/png", "http://example.com/image.png");
 
 ---
 
-#ATTENDEE
+# ATTENDEE
 
 Defines an attendee (such as a person attending an event). This property has different meanings depending on the component that it belongs to:
 
@@ -93,7 +93,7 @@ attendee.setParticipationStatus(ParticipationStatus.ACCEPTED);
 
 ---
 
-#CALSCALE
+# CALSCALE
 
 Specifies the calendar system that this iCalendar object uses. If none is specified, then the calendar is assumed to be in "gregorian" format.
 
@@ -123,7 +123,7 @@ if (calscale.isGregorian()) {
 
 ---
 
-#CATEGORIES
+# CATEGORIES
 
 Defines a list of "tags" or "keywords" that describe the component.
 
@@ -149,7 +149,7 @@ Categories categories = new Categories("conference", "meeting");
 
 ---
 
-#CLASS
+# CLASS
 
 Defines the level of sensitivity of the iCalendar data. If not specified, the data should be considered "public".
 
@@ -179,7 +179,7 @@ if (classification.isPublic()) {
 
 ---
 
-#COMMENT
+# COMMENT
 
 Defines a free-text comment.
 
@@ -204,7 +204,7 @@ Comment comment = new Comment("Free text");
 
 ---
 
-#COMPLETED
+# COMPLETED
 
 Defines the date and time that a to-do task was completed.
 
@@ -230,7 +230,7 @@ Completed completed = new Completed(datetime);
 
 ---
 
-#CONTACT
+# CONTACT
 
 Defines contact information for a person or other entity (for example, the name of a business and its phone number).
 
@@ -255,7 +255,7 @@ Contact contact = new Contact("Acme Co: (212) 555-1234");
 
 ---
 
-#CREATED
+# CREATED
 
 Defines the date and time that the calendar information was initially created.
 
@@ -281,7 +281,7 @@ Created created = new Created(datetime);
 
 ---
 
-#DTEND
+# DTEND
 
 Defines the date that an event or free/busy component ends.
 
@@ -317,7 +317,7 @@ dtend.setTimezoneId("America/New_York");
 
 ---
 
-#DTSTART
+# DTSTART
 
 Defines the date that an event, free/busy component, or timezone component starts.
 
@@ -358,7 +358,7 @@ dtstart.setLocalTime(true);
 
 ---
 
-#DTSTAMP
+# DTSTAMP
 
 The meaning of this property varies depending on the state of the iCalendar object:
 
@@ -387,7 +387,7 @@ DateTimeStamp created = new DateTimeStamp(datetime);
 
 ---
 
-#DESCRIPTION
+# DESCRIPTION
 
 A detailed description of the component that this property belongs to. The description should be a more detailed version of the text provided by the SUMMARY property.
 
@@ -412,7 +412,7 @@ Description description = new Description("description text");
 
 ---
 
-#DUE
+# DUE
 
 Defines the date that a to-do task is due by.
 
@@ -448,7 +448,7 @@ due.setTimezoneId("America/New_York");
 
 ---
 
-#DURATION
+# DURATION
 
 Defines a duration of time (for example, "2 hours and 30 minutes"). It has different meanings depending on the component it belongs to:
 
@@ -478,7 +478,7 @@ DurationProperty prop = new DurationProperty(duration);
 
 ---
 
-#EXDATE
+# EXDATE
 
 Defines a list of exceptions to the recurrence rule defined in a component.
 
@@ -515,7 +515,7 @@ exdate.addValue(date2);
 
 ---
 
-#EXRULE
+# EXRULE
 
 Defines an exception to the `RRULE` property.  Note that `EXRULE` has been removed from latest iCal specification.  Its use should be avoided. 
 
@@ -541,7 +541,7 @@ ExceptionRule exrule = new ExceptionRule(recur);
 
 ---
 
-#FREEBUSY
+# FREEBUSY
 
 Defines a person's availability over certain time periods (for example, "busy" between 1pm-3pm and 4pm-5pm). Note that this property can contain multiple time periods, but only one availability type may be defined (e.g. "busy" or "free").
 
@@ -575,7 +575,7 @@ freeBusy.addValue(fourPM, oneHour);
 
 ---
 
-#GEO
+# GEO
 
 Defines a set of geographical coordinates.
 
@@ -600,7 +600,7 @@ Geo geo = new Geo(40.714623, -74.006605);
 
 ---
 
-#LAST-MODIFIED
+# LAST-MODIFIED
 
 Defines the date and time that the calendar data in a component was last changed.
 
@@ -626,7 +626,7 @@ LastModified lastModified = new LastModified(datetime);
 
 ---
 
-#LOCATION
+# LOCATION
 
 Defines the physical location of an event.
 
@@ -651,7 +651,7 @@ Location location = new Location("Room 32B");
 
 ---
 
-#METHOD
+# METHOD
 
 Specifies the value of the Content-Type "method" parameter if the iCalendar object is defined as a MIME message entity.
 
@@ -676,7 +676,7 @@ Method method = new Method("value");
 
 ---
 
-#ORGANIZER
+# ORGANIZER
 
 Defines an organizer. This property has different meanings depending on the component it belongs to:
 
@@ -707,7 +707,7 @@ organizer.setCommonName("John Doe");
 
 ---
 
-#PERCENT-COMPLETE
+# PERCENT-COMPLETE
 
 Defines a to-do task's level of completion.
 
@@ -735,7 +735,7 @@ todo.setPercentComplete(50);
 
 ---
 
-#PRIORITY
+# PRIORITY
 
 Defines the priority of an event or to-do task.
 
@@ -767,7 +767,7 @@ todo.setPriority(1);
 
 ---
 
-#PRODID
+# PRODID
 
 Identifies the application that created the iCalendar object.
 
@@ -795,7 +795,7 @@ ical.setProductId("-//Company//Application Name//EN");
 
 ---
 
-#RDATE
+# RDATE
 
 Defines a list of dates or periods that help define a recurrence rule. It must contain either dates or time periods. It cannot contain a combination of both.
 
@@ -836,7 +836,7 @@ RecurrenceDates prop = new RecurrenceDates(periods, true);
 
 ---
 
-#RECURRENCE-ID
+# RECURRENCE-ID
 
 Records the original value of the DTSTART property if a recurrence instance has been modified. Used in conjunction with the UID and SEQUENCE properties to uniquely identify a recurrence instance.
 
@@ -867,7 +867,7 @@ RecurrenceId recurrenceId = new RecurrenceId(date, false);
 
 ---
 
-#RELATED-TO
+# RELATED-TO
 
 Defines a relationship between the component that this property belongs to and another component.
 
@@ -892,7 +892,7 @@ RelatedTo relatedTo = new RelatedTo("uid-value");
 
 ---
 
-#REPEAT
+# REPEAT
 
 Defines the number of times an alarm should be repeated after its initial trigger. Used in conjunction with DURATION, which defines the length of the pause between repeats.
 
@@ -921,7 +921,7 @@ alarm.setRepeat(5);
 
 ---
 
-#REQUEST-STATUS
+# REQUEST-STATUS
 
 Represents a response to a scheduling request, describing whether the request was successfully processed or not.
 
@@ -954,7 +954,7 @@ requestStatus.setDescription("Success");
 
 ---
 
-#RESOURCES
+# RESOURCES
 
 Defines a list of resources that are needed for an event or to-do task (for example a projector or DVD player).
 
@@ -979,7 +979,7 @@ Resources resources = new Resources("projector", "DVD player");
 
 ---
 
-#RRULE
+# RRULE
 
 Defines how often a component repeats.
 
@@ -1006,7 +1006,7 @@ RecurrenceRule rrule = new RecurrenceRule(recur);
 
 ---
 
-#SEQUENCE
+# SEQUENCE
 
 Defines a revision number for an event, to-do task, or journal entry. This number can be incremented every time a significant change is made to the component.
 
@@ -1034,7 +1034,7 @@ event.setSequence(2);
 
 ---
 
-#STATUS
+# STATUS
 
 Defines the status of the component that this property belongs to, such as a to-do task being in a "completed" state.
 
@@ -1064,7 +1064,7 @@ if (status.isCompleted()) {
 
 ---
 
-#SUMMARY
+# SUMMARY
 
 Defines a short, one line summary of the component that this property belongs to. The summary should be a more concise version of the text provided by the DESCRIPTION property.
 
@@ -1092,7 +1092,7 @@ event.setSummary("summary text");
 
 ---
 
-#TRANSP
+# TRANSP
 
 Defines whether an event is visible to free/busy time searches. If an event does not have this property, the event should be considered visible ("opaque").
 
@@ -1127,7 +1127,7 @@ event.setTransparency(false); //visible to searches ("OPAQUE")
 
 ---
 
-#TRIGGER
+# TRIGGER
 
 Defines when an alarm will be triggered.
 
@@ -1155,7 +1155,7 @@ VAlarm alarm = VAlarm.display(trigger, "Meeting in 15 minutes");
 
 ---
 
-#TZID
+# TZID
 
 Defines a unique identifier for a VTIMEZONE component. The identifier must be unique within the scope of the iCalendar object.
 
@@ -1188,7 +1188,7 @@ dtStart.setTimezoneId("Eastern");
 
 ---
 
-#TZNAME
+# TZNAME
 
 Defines a traditional, non-standard name for a timezone observance (for example, "Eastern Standard Time" for standard time on the US east coast).
 
@@ -1222,7 +1222,7 @@ timezone.addStandardTime(standard);
 
 ---
 
-#TZOFFSETFROM
+# TZOFFSETFROM
 
 Defines the timezone offset that was in use before a timezone observance.
 
@@ -1255,7 +1255,7 @@ timezone.addStandardTime(standard);
 
 ---
 
-#TZOFFSETTO
+# TZOFFSETTO
 
 Defines the timezone offset that is currently in use in a timezone observance.
 
@@ -1288,7 +1288,7 @@ timezone.addStandardTime(standard);
 
 ---
 
-#TZURL
+# TZURL
 
 Defines a URL that points to an iCalendar object that contains further information on a timezone.
 
@@ -1318,7 +1318,7 @@ timezone.getTimezoneUrl("http://example.com/tz.ics");
 
 ---
 
-#UID
+# UID
 
 Defines a unique identifier for a component.
 
@@ -1346,7 +1346,7 @@ Uid uid = Uid.random();
 
 ---
 
-#URL
+# URL
 
 Points to a resource that contains additional information about a component.
 
@@ -1371,7 +1371,7 @@ Url url = new Url("http://example.com");
 
 ---
 
-#VERSION
+# VERSION
 
 Specifies the min/max versions a consumer must support in order to successfully parse the iCalendar object.
 
@@ -1401,7 +1401,7 @@ if (verison.isV2_0()) {
 
 ---
 
-#XML
+# XML
 
 Used for storing properties parsed from xCal documents whose XML namespaces are not part of the xCal XML namespace.
 

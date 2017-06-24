@@ -9,7 +9,7 @@ VERSION:2.0
 END:VCALENDAR
 ```
 
-##1 Retrieving Experimental Parameters
+## 1 Retrieving Experimental Parameters
 
 To get an experimental parameter, call the `getParameter(String)` method on the property that the parameter belongs to.  This returns a string containing the parameter value.
 
@@ -18,7 +18,7 @@ ICalendar ical = ...
 String value = ical.getProductId().getParameter("X-APP-VERSION");
 ```
 
-##2 Creating Experimental Parameters
+## 2 Creating Experimental Parameters
 
 To add an experimental parameter to a property, call the `setParameter(String,String)` method.
 

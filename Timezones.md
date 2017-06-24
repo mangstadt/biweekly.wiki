@@ -1,8 +1,8 @@
 **Note: This page refers to versions 0.5.0 and later.  See the [[Timezones-0.4.6]] if you are using an earlier version.**
 
-#The Data Model
+# The Data Model
 
-##TimezoneInfo class
+## TimezoneInfo class
 
 biweekly keeps all timezone-related information separate from the [`ICalendar`] data model.  It stores this information in a [`TimezoneInfo`] object, which can be retrieved by calling `ICalendar.getTimezoneInfo()`.
 
@@ -35,7 +35,7 @@ writer.write(ical);
 writer.close();
 ```
 
-##TimezoneAssignment class
+## TimezoneAssignment class
 
 The [`TimezoneAssignment`] class is used to define each timezone.  This object stores the following information:
 
@@ -46,9 +46,9 @@ The [`TimezoneAssignment`] class is used to define each timezone.  This object s
   
 The next section describes the difference between VTIMEZONE components and global IDs.
   
-#Two Approaches to Defining Timezones
+# Two Approaches to Defining Timezones
   
-##VTIMEZONE Component
+## VTIMEZONE Component
 
 A VTIMEZONE component contains the actual definition of a timezone. Most iCalendar consumers/producers seem use this approach.
 
@@ -83,7 +83,7 @@ END:VEVENT
 END:VCALENDAR
 ```
 
-##Global ID
+## Global ID
 
 By contrast, global IDs are much more light-weight.  The reason for this is that they do not include the actual timezone definition like VTIMEZONE components do.  They rely on the client parsing the iCalendar file to know how to parse a date in that timezone.
 
@@ -100,7 +100,7 @@ END:VEVENT
 END:VCALENDAR
 ```
 
-#Writing iCalendar objects with timezones
+# Writing iCalendar objects with timezones
 
 By default, when you instantiate a fresh `ICalendar` object, biweekly will output all of its date-time property values in **UTC time**.  However, it is possible to change this to a timezone of your choosing.
 
@@ -183,7 +183,7 @@ for (ICalendar ical : icals){
 writer.close();
 ```
 
-#Parsing iCalendar objects with timezones
+# Parsing iCalendar objects with timezones
 
 The timezone information of a parsed iCalendar object is stored in its [`TimezoneInfo`] object.
 

@@ -1,6 +1,6 @@
 **Note: This page refers to versions 0.4.6 and earlier.  See the [[Timezones]] if you are using a later version.**
 
-#Writing iCalendar objects with timezones
+# Writing iCalendar objects with timezones
 
 By default, biweekly will output all date-time property values in **UTC time**.  For example, let's say that the default timezone of the local computer's JVM is set to "America/New_York", which, at this moment in time, is 4 hours behind UTC.  When written to an iCal file, if the `java.util.Date` object is constructed using the default timezone, its hour component will be 4 hours ahead of whatever hour value it was assigned in the Java code because it was converted to UTC.
 
@@ -66,7 +66,7 @@ icalWriter.getTimezoneInfo().setDefaultTimeZone(tz);
 icalWriter.write(ical);
 ```
 
-#Parsing iCalendar objects with timezones
+# Parsing iCalendar objects with timezones
 
 As of version 0.4.0, biweekly automatically parses all date/time values according to the VTIMEZONE components that are present in the iCalendar object.
 

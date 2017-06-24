@@ -1,4 +1,4 @@
-#DAYLIGHT
+# DAYLIGHT
 
 Defines a daylight savings time range within a VTIMEZONE component.
 
@@ -30,7 +30,7 @@ timezone.addDaylightSavingsTime(daylight);
 
 ---
 
-#STANDARD
+# STANDARD
 
 Defines a standard time range within a VTIMEZONE component.
 
@@ -61,7 +61,7 @@ timezone.addStandardTime(standard);
 
 ---
 
-#VALARM
+# VALARM
 
 Defines a reminder for an event or to-do task. This class contains static factory methods to aid in the construction of valid alarms.
 
@@ -101,7 +101,7 @@ VAlarm email = VAlarm.email(trigger, subject, body, to);
 
 ---
 
-#VEVENT
+# VEVENT
 
 Defines a scheduled activity, such as a meeting that's two hours long.
 
@@ -134,7 +134,7 @@ event.setRecurrenceRule(new RecurrenceRule(Frequency.WEEKLY));
 
 ---
 
-#VFREEBUSY
+# VFREEBUSY
 
 Defines a collection of time ranges that describe when the person is available or unavailable.
 
@@ -172,7 +172,7 @@ freebusy.addFreeBusy(fb);
 
 ---
 
-#VJOURNAL
+# VJOURNAL
 
 Defines descriptive text associated with the calendar data.
 
@@ -201,7 +201,7 @@ journal.addAttachment(new Attachment("application/vnd.ms-powerpoint", slides));
 
 ---
 
-#VTIMEZONE
+# VTIMEZONE
 
 Defines a timezone's UTC offsets throughout the year.
 
@@ -240,7 +240,7 @@ timezone.addDaylightSavingsTime(daylight);
 
 ---
 
-#VTODO
+# VTODO
 
 Defines a task or assignment.
 
