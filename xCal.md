@@ -81,34 +81,34 @@ Note that, when outputting the start dates, the `DateFormat` object is not confi
 File file = new File("events.xml");
 XCalReader reader = new XCalReader(file);
 try {
-	ICalendar ical;
-	DateFormat df = new SimpleDateFormat("MM/dd/yyyy HH:mm");
-	while ((ical = reader.readNext()) != null) {
-		for (VEvent event : ical.getEvents()) {
-			DateStart dateStart = event.getDateStart();
-			String dateStartStr = (dateStart == null) ? null : df.format(dateStart.getValue());
+  ICalendar ical;
+  DateFormat df = new SimpleDateFormat("MM/dd/yyyy HH:mm");
+  while ((ical = reader.readNext()) != null) {
+    for (VEvent event : ical.getEvents()) {
+      DateStart dateStart = event.getDateStart();
+      String dateStartStr = (dateStart == null) ? null : df.format(dateStart.getValue());
 
-			Summary summary = event.getSummary();
-			String summaryStr = (summary == null) ? null : summary.getValue();
+      Summary summary = event.getSummary();
+      String summaryStr = (summary == null) ? null : summary.getValue();
 
-			if (summaryStr != null && dateStartStr != null) {
-				System.out.println(dateStartStr + ": " + summaryStr);
-				continue;
-			}
+      if (summaryStr != null && dateStartStr != null) {
+        System.out.println(dateStartStr + ": " + summaryStr);
+        continue;
+      }
 
-			if (summaryStr != null){
-				System.out.println(summaryStr);
-				continue;
-			}
+      if (summaryStr != null){
+        System.out.println(summaryStr);
+        continue;
+      }
 
-			if (dateStartStr != null){
-				System.out.println(dateStartStr);
-				continue;
-			}
-		}
-	}
+      if (dateStartStr != null){
+        System.out.println(dateStartStr);
+        continue;
+      }
+    }
+  }
 } finally {
-	reader.close();
+  reader.close();
 }
 ```
 
@@ -134,36 +134,36 @@ The example below reads XML-encoded iCalendar data from the Internet and outputs
 InputStream in = new URL("http://example.com/events.xml").openStream();
 XCalDocument document;
 try {
-	document = new XCalDocument(in);
+  document = new XCalDocument(in);
 } finally {
-	in.close();
+  in.close();
 }
 
 List<ICalendar> icals = document.getICalendars();
 DateFormat df = new SimpleDateFormat("MM/dd/yyyy HH:mm");
 for (ICalendar ical : icals){
-	for (VEvent event : ical.getEvents()) {
-		DateStart dateStart = event.getDateStart();
-		String dateStartStr = (dateStart == null) ? null : df.format(dateStart.getValue());
+  for (VEvent event : ical.getEvents()) {
+    DateStart dateStart = event.getDateStart();
+    String dateStartStr = (dateStart == null) ? null : df.format(dateStart.getValue());
 
-		Summary summary = event.getSummary();
-		String summaryStr = (summary == null) ? null : summary.getValue();
+    Summary summary = event.getSummary();
+    String summaryStr = (summary == null) ? null : summary.getValue();
 
-		if (summaryStr != null && dateStartStr != null) {
-			System.out.println(dateStartStr + ": " + summaryStr);
-			continue;
-		}
+    if (summaryStr != null && dateStartStr != null) {
+      System.out.println(dateStartStr + ": " + summaryStr);
+      continue;
+    }
 
-		if (summaryStr != null){
-			System.out.println(summaryStr);
-			continue;
-		}
+    if (summaryStr != null){
+      System.out.println(summaryStr);
+      continue;
+    }
 
-		if (dateStartStr != null){
-			System.out.println(dateStartStr);
-			continue;
-		}
-	}
+    if (dateStartStr != null){
+      System.out.println(dateStartStr);
+      continue;
+    }
+  }
 }
 ```
 
@@ -245,11 +245,11 @@ List<ICalendar> icals = ...
 File file = new File("events.xml");
 XCalWriter writer = new XCalWriter(file, 2);
 try {
-	for (ICalendar ical : icals) {
-		writer.write(ical);
-	}
+  for (ICalendar ical : icals) {
+    writer.write(ical);
+  }
 } finally {
-	writer.close();
+  writer.close();
 }
 ```
 
@@ -278,7 +278,7 @@ The example below writes a list of [`ICalendar`][9] objects to an XML file.  The
 List<ICalendar> icals = ...
 XCalDocument document = new XCalDocument();
 for (ICalendar ical : icals) {
-	document.add(ical);
+  document.add(ical);
 }
 
 File file = new File("events.xml");

@@ -55,34 +55,34 @@ Note that, when outputting the start dates, the `DateFormat` object is not confi
 File file = new File("events.json");
 JCalReader reader = new JCalReader(file);
 try {
-	ICalendar ical;
-	DateFormat df = new SimpleDateFormat("MM/dd/yyyy HH:mm");
-	while ((ical = reader.readNext()) != null) {
-		for (VEvent event : ical.getEvents()) {
-			DateStart dateStart = event.getDateStart();
-			String dateStartStr = (dateStart == null) ? null : df.format(dateStart.getValue());
+  ICalendar ical;
+  DateFormat df = new SimpleDateFormat("MM/dd/yyyy HH:mm");
+  while ((ical = reader.readNext()) != null) {
+    for (VEvent event : ical.getEvents()) {
+      DateStart dateStart = event.getDateStart();
+      String dateStartStr = (dateStart == null) ? null : df.format(dateStart.getValue());
 
-			Summary summary = event.getSummary();
-			String summaryStr = (summary == null) ? null : summary.getValue();
+      Summary summary = event.getSummary();
+      String summaryStr = (summary == null) ? null : summary.getValue();
 
-			if (summaryStr != null && dateStartStr != null) {
-				System.out.println(dateStartStr + ": " + summaryStr);
-				continue;
-			}
+      if (summaryStr != null && dateStartStr != null) {
+        System.out.println(dateStartStr + ": " + summaryStr);
+        continue;
+      }
 
-			if (summaryStr != null){
-				System.out.println(summaryStr);
-				continue;
-			}
+      if (summaryStr != null){
+        System.out.println(summaryStr);
+        continue;
+      }
 
-			if (dateStartStr != null){
-				System.out.println(dateStartStr);
-				continue;
-			}
-		}
-	}
+      if (dateStartStr != null){
+        System.out.println(dateStartStr);
+        continue;
+      }
+    }
+  }
 } finally {
-	reader.close();
+  reader.close();
 }
 ```
 
@@ -155,11 +155,11 @@ List<ICalendar> icals = ...
 File file = new File("events.json");
 JCalWriter writer = new JCalWriter(file);
 try {
-	for (ICalendar ical : icals) {
-		writer.write(ical);
-	}
+  for (ICalendar ical : icals) {
+    writer.write(ical);
+  }
 } finally {
-	writer.close();
+  writer.close();
 }
 ```
 

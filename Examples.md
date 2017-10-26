@@ -18,13 +18,13 @@ List<ICalendar> icals = Biweekly.parse(file).all();
 File file = ...
 ICalReader reader = null;
 try {
-	reader = new ICalReader(file);
-	ICalendar ical;
-	while ((ical = reader.readNext()) != null){
-		...
-	}
+  reader = new ICalReader(file);
+  ICalendar ical;
+  while ((ical = reader.readNext()) != null){
+    ...
+  }
 } finally {
-	if (reader != null) reader.close();
+  if (reader != null) reader.close();
 }
 ```
 
@@ -45,10 +45,10 @@ Biweekly.write(ical).go(file);
 File file = ...
 ICalWriter writer = null;
 try {
-	writer = new ICalWriter(file);
-	writer.write(ical);
+  writer = new ICalWriter(file);
+  writer.write(ical);
 } finally {
-	if (writer != null) writer.close();
+  if (writer != null) writer.close();
 }
 ```
 
@@ -93,10 +93,10 @@ ical.getTimezoneInfo().setDefaultTimezone(newYork);
 File file = ...
 ICalWriter writer = null;
 try {
-	writer = new ICalWriter(file);
-	writer.write(ical);
+  writer = new ICalWriter(file);
+  writer.write(ical);
 } finally {
-	if (writer != null) writer.close();
+  if (writer != null) writer.close();
 }
 ```
 
