@@ -82,10 +82,8 @@ ical.addEvent(event);
 By default, biweekly writes all date/time values in UTC time, but this can be changed.  See [[Timezones]] for more information on how to work with timezones.
 
 ```java
-TimezoneAssignment newYork = TimezoneAssignment.download(
-  TimeZone.getTimeZone("America/New_York"),
-  true
-);
+TimeZone javaTz = TimeZone.getTimeZone("America/New_York");
+TimezoneAssignment newYork = TimezoneAssignment.download(javaTz, false);
 
 ICalendar ical = ...
 ical.getTimezoneInfo().setDefaultTimezone(newYork);

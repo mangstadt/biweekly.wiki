@@ -39,10 +39,10 @@ writer.close();
 
 The [`TimezoneAssignment`] class is used to define each timezone.  This object stores the following information:
 
-1. A Java `TimeZone` object that is used to do that actual formatting and parsing of the date-time values.
+1. A `java.util.TimeZone` object that is used to perform the actual formatting and parsing of the date-time values.
 1. ONE of the following:
-  * A **VTIMEZONE component** that contains the equivalent timezone definition in iCalendar form.
-  * OR a **global ID** that represents the timezone.
+   * A **VTIMEZONE component** that contains the equivalent timezone definition in iCalendar form.
+   * OR a **global ID** that represents the timezone.
   
 The next section describes the difference between VTIMEZONE components and global IDs.
   
@@ -108,11 +108,8 @@ The example below writes an iCalendar object using New York time. It downloads a
 
 ```java
 //build a TimezoneAssignment object
-boolean compatibleWithOutlookEmailClients = true;
-TimezoneAssignment newYork = TimezoneAssignment.download(
-  TimeZone.getTimeZone("America/New_York"),
-  compatibleWithOutlookEmailClients
-);
+TimeZone javaTz = TimeZone.getTimeZone("America/New_York");
+TimezoneAssignment newYork = TimezoneAssignment.download(javaTz, false);
 
 //assign it to the ICalendar object
 ICalendar ical = ...
@@ -128,10 +125,9 @@ Alternatively, you could use a global ID.
 
 ```java
 //build a TimezoneAssignment object
-TimezoneAssignment newYork = new TimezoneAssignment(
-  TimeZone.getTimeZone("America/New_York"),
-  "America/New_York"
-);
+TimeZone javaTz = TimeZone.getTimeZone("America/New_York");
+String globalId = "America/New_York"; //do not prefix this with "/", biweekly will do this
+TimezoneAssignment newYork = new TimezoneAssignment(javaTz, globalId);
 
 //assign it to the ICalendar object
 ICalendar ical = ...
@@ -147,12 +143,10 @@ You can even assign timezones to individual properties if you really want to.
 
 ```java
 TimezoneAssignment newYork = TimezoneAssignment.download(
-  TimeZone.getTimeZone("America/New_York"),
-  true
+  TimeZone.getTimeZone("America/New_York"), false
 );
 TimezoneAssignment paris = TimezoneAssignment.download(
-  TimeZone.getTimeZone("Europe/Paris"),
-  true
+  TimeZone.getTimeZone("Europe/Paris"), false
 );
 
 ICalendar ical = ...
@@ -171,8 +165,7 @@ If you are writing multiple iCalendar objects to the same output stream, you can
 List<ICalendar> icals = ...
 
 TimezoneAssignment newYork = TimezoneAssignment.download(
-  TimeZone.getTimeZone("America/New_York"),
-  true
+  TimeZone.getTimeZone("America/New_York"), false
 );
 
 ICalWriter writer = ...
