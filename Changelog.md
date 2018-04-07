@@ -1,3 +1,20 @@
+# 0.6.2
+_April 7, 2018_
+
+* Fixed mutability issue in `Recurrence.Builder` copy constructor ([Issue 68]).
+* Added the ability to turn off line folding from the chaining API (`foldLines()` method).
+* Folded property values encoded in quoted-printable are no longer indented (see [this](https://github.com/mangstadt/vinnie/issues/1) and [this](https://github.com/mangstadt/ez-vcard/issues/80) issue).
+* Fixed issue where the `all()` method in the chaining parser API was not considering custom scripts.
+* Fixed a number formatting issue with certain non-English locals ([Pull 72]).
+* Fixed an issue that prevented a iCalendar file from being parsed if its VTIMEZONE definition contained a DTSTART property that lacked a time component ([Issue 77]).
+* If the recurrence rule in a timezone definition lacks a FREQ component, default to YEARLY ([Issue 84]).
+* Updated vinnie dependency to support OSGi.
+
+[Issue 68]: https://github.com/mangstadt/biweekly/issues/68
+[Pull 72]: https://github.com/mangstadt/biweekly/pull/72
+[Issue 77]: https://github.com/mangstadt/biweekly/issues/77
+[Issue 84]: https://github.com/mangstadt/biweekly/issues/84
+
 # 0.6.1
 _February 19, 2017_
 
