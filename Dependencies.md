@@ -3,12 +3,12 @@ biweekly requires **Java 1.5** or above (with some exceptions, see below).
 biweekly uses the following dependencies.  Some can be excluded, depending on the kind of functionality your application requires.
 
 **[vinnie](https://github.com/mangstadt/vinnie)** *required*  
-Maven coordinates: `com.github.mangstadt:vinnie:2.0.2`  
+Maven coordinates: `com.github.mangstadt:vinnie:1.0.1`  
 A lightweight library that reads and writes "vobject" data (vCard and iCalendar).
 
 **[Jackson](http://jackson.codehaus.org)** *optional*  
-Maven coordinates: `com.fasterxml.jackson.core:jackson-core:2.9.6`  
-JSON library used for parsing and writing jCals (JSON-encoded iCalendar files). Requires Java 7.
+Maven coordinates: `com.fasterxml.jackson.core:jackson-core:2.6.1`  
+JSON library used for parsing and writing jCals (JSON-encoded iCalendar files). **Requires Java 1.6**.
 
 **[Apache Commons Codec](http://commons.apache.org/codec/)** *embedded*  
 Maven coordinates: `commons-codec:commons-codec:1.6`  
