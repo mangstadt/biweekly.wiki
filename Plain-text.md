@@ -134,11 +134,11 @@ try {
 
 [1]: http://mangstadt.github.io/biweekly/javadocs/latest/index.html?biweekly/io/text/ICalReader.html
 [2]: http://mangstadt.github.io/biweekly/javadocs/latest/biweekly/io/StreamReader.html#readNext()
-[3]: http://mangstadt.github.io/biweekly/javadocs/latest/biweekly/io/StreamReader.html#getWarnings()
-[4]: http://mangstadt.github.io/biweekly/javadocs/latest/biweekly/io/text/ICalReader.html#close()
+[3]: http://mangstadt.github.io/biweekly/javadocs/latest/biweekly/io/StreamReader.html#getWarnings--
+[4]: http://mangstadt.github.io/biweekly/javadocs/latest/biweekly/io/text/ICalReader.html#close--
 [5]: http://mangstadt.github.io/biweekly/javadocs/latest/index.html?biweekly/io/text/ICalWriter.html
 [6]: http://mangstadt.github.io/biweekly/javadocs/latest/index.html?biweekly/ICalVersion.html
-[7]: http://mangstadt.github.io/biweekly/javadocs/latest/biweekly/io/StreamWriter.html#write(biweekly.ICalendar)
-[8]: http://mangstadt.github.io/biweekly/javadocs/latest/biweekly/io/text/ICalWriter.html#close()
+[7]: http://mangstadt.github.io/biweekly/javadocs/latest/biweekly/io/StreamWriter.html#write-biweekly.ICalendar-
+[8]: http://mangstadt.github.io/biweekly/javadocs/latest/biweekly/io/text/ICalWriter.html#close--
 [9]: http://mangstadt.github.io/biweekly/javadocs/latest/index.html?biweekly/ICalendar.html
 [Javadocs]: http://mangstadt.github.io/biweekly/javadocs/latest/index.html

@@ -44,7 +44,7 @@ _October 8, 2016_
   * Improved the Javadocs.
   * Refactored certain parts of the code and unit tests for readability.
 
-[circumflex accent encoding]: https://mangstadt.github.io/biweekly/javadocs/latest/biweekly/io/text/ICalWriter.html#setCaretEncodingEnabled(boolean)
+[circumflex accent encoding]: https://mangstadt.github.io/biweekly/javadocs/latest/biweekly/io/text/ICalWriter.html#setCaretEncodingEnabled-boolean-
 [google-rfc-2445]: https://code.google.com/archive/p/google-rfc-2445/
 [vinnie]: https://github.com/mangstadt/vinnie
 
@@ -105,8 +105,8 @@ _February 6, 2016_
 * Added `equals()` and `hashCode()` methods to all component, property, and parameter classes.  This allows you to check two `ICalendar` objects for value equality.
 * Added the ability to make **deep copies** of component and property objects.  For example, to make a copy of an `ICalendar` object, simply invoke its copy constructor.
 * Added useful `toString()` methods to all component and property classes.
-* Relaxed the logic that checks property names for validity before writing them to an output stream.  Before, it would throw an exception if a property name contained any characters not allowed by the specifications.  Now, it only throws an exception if the property name contains a character that breaks the syntax (such as newline sequences and colon characters). Spec-compliant character checks have been moved to the validation framework (see [ICalendar#validate()](http://mangstadt.github.io/biweekly/javadocs/latest/biweekly/ICalendar.html#validate(biweekly.ICalVersion))). 
-* Parameter values are no longer quietly modified to remove or replace invalid characters. All characters are now allowed, except for the ones that break the syntax (in which case, an exception is thrown). Spec-compliant character checks have been moved to the validation framework (see [ICalendar#validate()](http://mangstadt.github.io/biweekly/javadocs/latest/biweekly/ICalendar.html#validate(biweekly.ICalVersion))).
+* Relaxed the logic that checks property names for validity before writing them to an output stream.  Before, it would throw an exception if a property name contained any characters not allowed by the specifications.  Now, it only throws an exception if the property name contains a character that breaks the syntax (such as newline sequences and colon characters). Spec-compliant character checks have been moved to the validation framework (see [ICalendar#validate()](http://mangstadt.github.io/biweekly/javadocs/latest/biweekly/ICalendar.html#validate-biweekly.ICalVersion-)). 
+* Parameter values are no longer quietly modified to remove or replace invalid characters. All characters are now allowed, except for the ones that break the syntax (in which case, an exception is thrown). Spec-compliant character checks have been moved to the validation framework (see [ICalendar#validate()](http://mangstadt.github.io/biweekly/javadocs/latest/biweekly/ICalendar.html#validate-biweekly.ICalVersion-)).
 * Fixed a bug that prevented period date/time values from being parsed according to their assigned timezones.
 * Fixed a bug that prevented ATTENDEE and ORGANIZER properties from being parsed correctly if the value's URI scheme ("mailto") was in upper case.
 * Prevented UTF-16 surrogate pairs from being split up across folded lines.

@@ -286,18 +286,18 @@ document.write(file, 2);
 ```
 
 [1]: http://mangstadt.github.io/biweekly/javadocs/latest/index.html?biweekly/io/xml/XCalReader.html
-[2]: http://mangstadt.github.io/biweekly/javadocs/latest/biweekly/io/StreamReader.html#readNext()
-[3]: http://mangstadt.github.io/biweekly/javadocs/latest/biweekly/io/StreamReader.html#getWarnings()
-[4]: http://mangstadt.github.io/biweekly/javadocs/latest/biweekly/io/xml/XCalReader.html#close()
+[2]: http://mangstadt.github.io/biweekly/javadocs/latest/biweekly/io/StreamReader.html#readNext--
+[3]: http://mangstadt.github.io/biweekly/javadocs/latest/biweekly/io/StreamReader.html#getWarnings--
+[4]: http://mangstadt.github.io/biweekly/javadocs/latest/biweekly/io/xml/XCalReader.html#close--
 [5]: http://mangstadt.github.io/biweekly/javadocs/latest/index.html?biweekly/io/xml/XCalWriter.html
-[7]: http://mangstadt.github.io/biweekly/javadocs/latest/biweekly/io/StreamWriter.html#write(biweekly.ICalendar)
-[8]: http://mangstadt.github.io/biweekly/javadocs/latest/biweekly/io/xml/XCalWriter.html#close()
+[7]: http://mangstadt.github.io/biweekly/javadocs/latest/biweekly/io/StreamWriter.html#write-biweekly.ICalendar-
+[8]: http://mangstadt.github.io/biweekly/javadocs/latest/biweekly/io/xml/XCalWriter.html#close--
 [9]: http://mangstadt.github.io/biweekly/javadocs/latest/index.html?biweekly/ICalendar.html
-[10]: http://mangstadt.github.io/biweekly/javadocs/latest/biweekly/io/xml/XCalDocument.html#getICalendars()
-[11]: http://mangstadt.github.io/biweekly/javadocs/latest/biweekly/io/xml/XCalDocument.html#getDocument()
+[10]: http://mangstadt.github.io/biweekly/javadocs/latest/biweekly/io/xml/XCalDocument.html#getICalendars--
+[11]: http://mangstadt.github.io/biweekly/javadocs/latest/biweekly/io/xml/XCalDocument.html#getDocument--
 [12]: http://mangstadt.github.io/biweekly/javadocs/latest/index.html?biweekly/io/xml/XCalDocument.html
-[13]: http://mangstadt.github.io/biweekly/javadocs/latest/biweekly/io/xml/XCalDocument.html#add(biweekly.ICalendar)
-[14]: http://mangstadt.github.io/biweekly/javadocs/latest/biweekly/io/xml/XCalDocument.html#write()
+[13]: http://mangstadt.github.io/biweekly/javadocs/latest/biweekly/io/xml/XCalDocument.html#add-biweekly.ICalendar-
+[14]: http://mangstadt.github.io/biweekly/javadocs/latest/biweekly/io/xml/XCalDocument.html#write--
 [Document]: http://docs.oracle.com/javase/1.5.0/docs/api/index.html?org/w3c/dom/Document.html
 [`Xml`]: http://mangstadt.github.io/biweekly/javadocs/latest/index.html?biweekly/property/Xml.html
 [Javadocs]: http://mangstadt.github.io/biweekly/javadocs/latest/index.html
