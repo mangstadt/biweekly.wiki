@@ -209,6 +209,32 @@ if (tzinfo.isFloating(dtstart)){
 DateIterator it = event.getDateIterator(timezone);
 ```
 
+# X-WR-TIMEZONE
+
+It seems many calendar systems make use of the non-standard `X-WR-TIMEZONE` property.  This property appears to define the primary timezone of the calendar from which the iCalendar file was created. iCalendar files that use this property format all their times in UTC and sometimes lack `VTIMEZONE` definitions.
+
+Biweekly's timezone system does not recognize this property. However, you could use it to determine how to display event times to the end-user in order to provide a better user experience.
+
+```java
+ICalReader reader = ...
+ICalendar ical = reader.readNext();
+reader.close();
+
+RawProperty wrTimezone = ical.getExperimentalProperty("X-WR-TIMEZONE");
+TimeZone displayTz = (wrTimezone == null) ? TimeZone.getDefault() : TimeZone.getTimeZone(wrTimezone.getValue());
+
+DateFormat df = new SimpleDateFormat("MM/dd/yyyy HH:mm");
+df.setTimeZone(displayTz);
+
+for (VEvent event : ical.getEvents()) {
+  System.out.println(
+    event.getSummary().getValue() +
+    " starts at " +
+    df.format(event.getDateStart().getValue())
+  );
+}
+```
+
 [`ICalendar`]: http://mangstadt.github.io/biweekly/javadocs/latest/index.html?biweekly/ICalendar.html
 [`TimezoneInfo`]: http://mangstadt.github.io/biweekly/javadocs/latest/index.html?biweekly/io/TimezoneInfo.html
 [`TimezoneAssignment`]: http://mangstadt.github.io/biweekly/javadocs/latest/index.html?biweekly/io/TimezoneAssignment.html
