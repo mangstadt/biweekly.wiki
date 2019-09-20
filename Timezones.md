@@ -211,7 +211,7 @@ DateIterator it = event.getDateIterator(timezone);
 
 # X-WR-TIMEZONE
 
-It seems many calendar systems make use of the non-standard `X-WR-TIMEZONE` property.  This property appears to define the primary timezone of the calendar from which the iCalendar file was created. iCalendar files that use this property format all their times in UTC and sometimes lack `VTIMEZONE` definitions.
+It seems many calendar systems make use of the non-standard `X-WR-TIMEZONE` property.  This property appears to define the primary timezone of the calendar from which the iCalendar file was created.
 
 Biweekly's timezone system does not recognize this property. However, you could use it to determine how to display event times to the end-user in order to provide a better user experience.
 
