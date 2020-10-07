@@ -1,5 +1,23 @@
 *Regarding backwards-compatibility: Regrettably, I have not been formally adhering to [semantic versioning](https://semver.org) convention when assigning version numbers to each release. Each release may or may not introduce API changes that break builds.*
 
+# 0.6.4
+_October 7, 2020_
+
+* Fixed an issue where recurrences with UNTIL parameters would not stop iterating at the correct date under certain time zones ([PR 63], [Issue 67], [Issue 74], [Issue 99], [Issue 101]).
+* Fixed an issue where recurrences with BYSETPOS parameters would not iterate correctly ([Issue 89]).
+* Fixed an issue where the `DateIterator.advanceTo()` method was skipping dates it wasn't supposed to skip ([Issue 69]).
+* Updated dependency libraries to latest versions.
+* Increased minimum required Java version from 5 to 6. Java 5 is no longer supported by newer JDKs.
+
+[PR 63]: https://github.com/mangstadt/biweekly/pull/63
+[Issue 67]: https://github.com/mangstadt/biweekly/issues/67
+[Issue 69]: https://github.com/mangstadt/biweekly/issues/69
+[Issue 74]: https://github.com/mangstadt/biweekly/issues/74
+[Issue 85]: https://github.com/mangstadt/biweekly/issues/85
+[Issue 89]: https://github.com/mangstadt/biweekly/issues/89
+[Issue 99]: https://github.com/mangstadt/biweekly/issues/99
+[Issue 101]: https://github.com/mangstadt/biweekly/issues/101
+
 # 0.6.3
 _December 23, 2018_
 
