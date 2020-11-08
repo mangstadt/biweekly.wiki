@@ -1,5 +1,10 @@
 *Regarding backwards-compatibility: Regrettably, I have not been formally adhering to [semantic versioning](https://semver.org) convention when assigning version numbers to each release. Each release may or may not introduce API changes that break builds.*
 
+# 0.6.5
+_November 8, 2020_
+
+* Fixed an issue where locale-specific digit characters were used in timestamps and other numeric values.
+
 # 0.6.4
 _October 7, 2020_
 
