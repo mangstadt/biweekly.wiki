@@ -1,5 +1,17 @@
 *Regarding backwards-compatibility: Regrettably, I have not been formally adhering to [semantic versioning](https://semver.org) convention when assigning version numbers to each release. Each release may or may not introduce API changes that break builds.*
 
+# 0.6.6
+_January 10, 2021_
+
+* A default timezone can be specified during parsing via [`ICalReader.setDefaultTimezone`] (or using the [`defaultTimezone`] method in the chaining API). This allows you to change the timezone that floating date values and date values with invalid timezone definitions are parsed under (by default, the local machine's default timezone is used for such values). 
+* TZID values starting with "/mozilla.org/20050126_1" are now recognized.
+* You can now customize the way TZID global IDs are resolved via [`ICalReader.setGlobalTimezoneIdResolver`].
+* Updated dependency libraries to latest versions.
+
+[`defaultTz`]: http://mangstadt.github.io/biweekly/javadocs/latest/biweekly/io/chain/ChainingTextParser.html#defaultTimezone-java.util.TimeZone-
+[`ICalReader.setDefaultTimezone`]: http://mangstadt.github.io/biweekly/javadocs/latest/biweekly/io/StreamReader.html#setDefaultTimezone-java.util.TimeZone-
+[`ICalReader.setGlobalTimezoneIdResolver`]: http://mangstadt.github.io/biweekly/javadocs/latest/biweekly/io/StreamReader.html#setGlobalTimezoneIdResolver-biweekly.io.GlobalTimezoneIdResolver-
+
 # 0.6.5
 _November 8, 2020_
 
