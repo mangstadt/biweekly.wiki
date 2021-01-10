@@ -8,7 +8,7 @@ _January 10, 2021_
 * You can now customize the way TZID global IDs are resolved via [`ICalReader.setGlobalTimezoneIdResolver`].
 * Updated dependency libraries to latest versions.
 
-[`defaultTz`]: http://mangstadt.github.io/biweekly/javadocs/latest/biweekly/io/chain/ChainingTextParser.html#defaultTimezone-java.util.TimeZone-
+[`defaultTimezone`]: http://mangstadt.github.io/biweekly/javadocs/latest/biweekly/io/chain/ChainingTextParser.html#defaultTimezone-java.util.TimeZone-
 [`ICalReader.setDefaultTimezone`]: http://mangstadt.github.io/biweekly/javadocs/latest/biweekly/io/StreamReader.html#setDefaultTimezone-java.util.TimeZone-
 [`ICalReader.setGlobalTimezoneIdResolver`]: http://mangstadt.github.io/biweekly/javadocs/latest/biweekly/io/StreamReader.html#setGlobalTimezoneIdResolver-biweekly.io.GlobalTimezoneIdResolver-
 
