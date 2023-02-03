@@ -1,5 +1,16 @@
 *Regarding backwards-compatibility: Regrettably, I have not been formally adhering to [semantic versioning](https://semver.org) convention when assigning version numbers to each release. Each release may or may not introduce API changes that break builds.*
 
+# 0.6.7
+_February 3, 2023_
+
+* Fixed an issue with recurrence date generation where recurrences that use BYSETPOS where skipping the first date and not including the time component ([Issue 122]).
+* Added "Automatic-Module-Name" to JAR file manifest ([PR 112]).
+* Updated dependency libraries to latest versions.
+
+[Issue 122]: https://github.com/mangstadt/biweekly/issues/122
+[PR 112]: https://github.com/mangstadt/biweekly/pull/112
+
+
 # 0.6.6
 _January 10, 2021_
 
