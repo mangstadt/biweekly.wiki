@@ -1,5 +1,14 @@
 *Regarding backwards-compatibility: Regrettably, I have not been formally adhering to [semantic versioning](https://semver.org) convention when assigning version numbers to each release. Each release may or may not introduce API changes that break builds.*
 
+# 0.6.8
+_unreleased_
+* Fixed an bug with parsing duration strings ([Issue 127]).
+* Fixed a timezone issue ([Issue 126]).
+* Improved XML XXE protection for xCards.
+
+[Issue 127]: https://github.com/mangstadt/biweekly/issues/127
+[Issue 126]: https://github.com/mangstadt/biweekly/issues/126
+
 # 0.6.7
 _February 3, 2023_
 
