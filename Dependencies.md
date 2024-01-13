@@ -7,6 +7,7 @@ Maven coordinates: `com.github.mangstadt:vinnie:2.0.2`
 A lightweight library that reads and writes "vobject" data (vCard and iCalendar).
 
 **[Jackson](https://github.com/FasterXML/jackson)** *optional*  
+*(requires Java 8)*  
 Maven coordinates: `com.fasterxml.jackson.core:jackson-core:2.16.1`  
 JSON library used for parsing and writing jCals (JSON-encoded iCalendar files).
 
