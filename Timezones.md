@@ -87,7 +87,7 @@ END:VCALENDAR
 
 By contrast, global IDs are much more light-weight.  The reason for this is that they do not include the actual timezone definition like VTIMEZONE components do.  They rely on the client parsing the iCalendar file to know how to parse a date in that timezone.
 
-The downside to this approach is that the iCalendar specification does not define a list of these IDs.  Therefore, the client consuming the iCalendar object must know how to interpret such an ID. However, my guess is that, if a client does support global IDs, they will use IDs found the [public-domain TZ database](http://www.twinsun.com/tz/tz-link.htm), as this is a commonly-used standard (examples: "America/New_York", "Europe/Paris").
+The downside to this approach is that the iCalendar specification does not define a list of these IDs.  Therefore, the client consuming the iCalendar object must know how to interpret such an ID. However, my guess is that, if a client does support global IDs, they will use IDs found the [tz database](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones), as this is a commonly-used standard (examples: "America/New_York", "Europe/Paris").
 
 The iCalendar object below is the same as the one above, but with a global ID instead of a VTIMEZONE component. Note the `/` character prefixing the TZID parameter value--this is what marks it as a global ID.
 
