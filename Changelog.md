@@ -1,5 +1,15 @@
 *Regarding backwards-compatibility: Regrettably, I have not been formally adhering to [semantic versioning](https://semver.org) convention when assigning version numbers to each release. Each release may or may not introduce API changes that break builds.*
 
+# 0.6.9-SNAPSHOT
+_not released_
+* Min Java version increased from 1.6 to 1.8
+* Fixed an issue that occurred under certain locales that caused component/property/parameter names to break when converted to lowercase (e.g. the infamous Turkish "i").
+* Fixed bug with timezone observance lookups ([PR 136])
+* UTF-8 is now uniformly used by default to read/write all iCals, no matter the version or format. Previously, either UTF-8 or JVM default was used depending on the circumstances.
+* Updated dependencies
+
+[PR 136]: https://github.com/mangstadt/biweekly/pull/136
+
 # 0.6.8
 _January 7, 2024_
 * Fixed a bug with parsing duration strings ([Issue 127]).
