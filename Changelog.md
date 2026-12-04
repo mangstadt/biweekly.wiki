@@ -1,14 +1,21 @@
 *Regarding backwards-compatibility: Regrettably, I have not been formally adhering to [semantic versioning](https://semver.org) convention when assigning version numbers to each release. Each release may or may not introduce API changes that break builds.*
 
-# 0.6.9-SNAPSHOT
+# 0.7.0-SNAPSHOT
 _not released_
 * Min Java version increased from 1.6 to 1.8
+  * Replaced all usage of `java.io.File` with `java.nio.file.Path`.
+  * Java's native `java.util.Duration` class is now used for duration values.
+  * Java's native base64 functionality is now used instead of code from commons-codec.
+  * Biweekly continues to use the old Java date/time API.
 * Fixed an issue that occurred under certain locales that caused component/property/parameter names to break when converted to lowercase (e.g. the infamous Turkish "i").
-* Fixed bug with timezone observance lookups ([PR 136])
-* UTF-8 is now uniformly used by default to read/write all iCals, no matter the version or format. Previously, either UTF-8 or JVM default was used depending on the circumstances.
-* Updated dependencies
+* Fixed timezone-related bugs ([Issue 133], [PR 136], [PR 138]).
+* UTF-8 is now uniformly used by default to read/write all iCals, no matter the version or format. Previously, either UTF-8 or the JVM default was used depending on the circumstances.
+* `Biweekly` chaining class now supports for-each iteration and streaming.
+* Updated dependencies.
 
+[Issue 133]: https://github.com/mangstadt/biweekly/issues/133
 [PR 136]: https://github.com/mangstadt/biweekly/pull/136
+[PR 138]: https://github.com/mangstadt/biweekly/pull/138
 
 # 0.6.8
 _January 7, 2024_
