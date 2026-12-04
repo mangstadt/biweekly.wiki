@@ -11,6 +11,7 @@ _not released_
 * Fixed timezone-related bugs ([Issue 133], [PR 136], [PR 138]).
 * UTF-8 is now uniformly used by default to read/write all iCals, no matter the version or format. Previously, either UTF-8 or the JVM default was used depending on the circumstances.
 * `Biweekly` chaining class now supports for-each iteration and streaming.
+* Fixed several edge case bugs in [vinnie](https://github.com/mangstadt/vinnie) dependency.
 * Updated dependencies.
 
 [Issue 133]: https://github.com/mangstadt/biweekly/issues/133
